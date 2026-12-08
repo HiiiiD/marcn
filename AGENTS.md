@@ -42,7 +42,7 @@ Components that render a single host element (Button, Text, Badge, Card root) ac
 - Build the props (style, accessibility props, handlers, children), then `return renderElement(HostComponent, render, props, state)` from `@/registry/marcn/lib/render`. Add `@marcn/render` to the item's `registryDependencies`.
 - Keep `TextStyleContext.Provider` outside the `renderElement` call.
 - Merge rules live in `mergeProps`: the element's props win, except `style` (`[marcn, element]`, function styles stay functions), `on*` handlers (element first, then marcn's, skipped if the event is default-prevented unless listed in `always`), `ref` (merged, stable identity) and `children` (always marcn's). `undefined` element props are ignored.
-- State that `Pressable` would normally provide (Button's `pressed`) must be tracked by the component on the `render` path, because the rendered element may not accept function styles. Keep the default path unchanged.
+- State that `Pressable` would normally provide (Button's `pressed`) must be tracked by the component on the `render` path, because the rendered element may not accept function styles. The default path may ease pressed/focus feedback with Reanimated on an animated host (`Animated.createAnimatedComponent(Pressable)`, shared values and `useAnimatedStyle`, no React state per frame). The `render` path tracks that state in React and stays instant.
 - Tests: element form, function form (props and state), ref reaching the host, and `TextStyleContext` inheritance. Do not add an `asChild` prop; `render` is the only mechanism.
 
 ## Upstream reference: shadcn on Base UI, not Radix

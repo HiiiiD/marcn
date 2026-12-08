@@ -1,5 +1,7 @@
-import { useState, type Ref, type ComponentRef } from 'react';
+import { useEffect, type Ref, type ComponentRef } from 'react';
 import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
+import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { MOVE, timing } from '@/registry/marcn/lib/motion';
 import { useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
 
 export type InputProps = TextInputProps & {
@@ -7,6 +9,8 @@ export type InputProps = TextInputProps & {
   'aria-invalid'?: boolean;
   ref?: Ref<ComponentRef<typeof TextInput>>;
 };
+
+const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
 const createStyles = (t: Theme) =>
   StyleSheet.create({
@@ -20,30 +24,39 @@ const createStyles = (t: Theme) =>
       fontSize: t.fontSize.base,
       color: t.colors.foreground,
     },
-    focused: { borderColor: t.colors.ring },
-    invalid: { borderColor: t.colors.destructive },
     disabled: { opacity: 0.5 },
   });
 
 export function Input({ style, disabled, onFocus, onBlur, editable, 'aria-invalid': ariaInvalid, ...props }: InputProps) {
   const s = useStyles(createStyles);
   const { colors } = useTheme();
-  const [focused, setFocused] = useState(false);
   const invalid = ariaInvalid === true;
+  const focus = useSharedValue(0);
+  const error = useSharedValue(invalid ? 1 : 0);
+  useEffect(() => {
+    error.value = withTiming(invalid ? 1 : 0, timing(MOVE));
+  }, [invalid, error]);
+  const border = useAnimatedStyle(() => ({
+    borderColor: interpolateColor(
+      error.value,
+      [0, 1],
+      [interpolateColor(focus.value, [0, 1], [colors.input, colors.ring]), colors.destructive],
+    ),
+  }));
   return (
-    <TextInput
+    <AnimatedTextInput
       placeholderTextColor={colors.mutedForeground}
       editable={disabled ? false : editable}
       accessibilityState={{ disabled: !!disabled }}
       onFocus={(e) => {
-        setFocused(true);
+        focus.value = withTiming(1, timing(MOVE));
         onFocus?.(e);
       }}
       onBlur={(e) => {
-        setFocused(false);
+        focus.value = withTiming(0, timing(MOVE));
         onBlur?.(e);
       }}
-      style={[s.input, focused && s.focused, invalid && s.invalid, disabled && s.disabled, style]}
+      style={[s.input, border, disabled && s.disabled, style]}
       {...props}
     />
   );

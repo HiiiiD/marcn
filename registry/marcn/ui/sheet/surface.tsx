@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useWindowDimensions, View, type AccessibilityActionEvent, type LayoutChangeEvent, type ViewProps } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { asText, useOverlay } from '@/registry/marcn/ui/overlay/overlay-root';
+import { SHEET, SLIDE, timing } from '@/registry/marcn/lib/motion';
 import { renderElement } from '@/registry/marcn/lib/render';
 import { useStyles } from '@/registry/marcn/lib/theme';
 import { useControllableState } from '@/registry/marcn/lib/use-controllable-state';
@@ -31,7 +32,7 @@ export function SheetSurface({
   const s = useStyles(createStyles);
   const { open, setOpen } = useOverlay();
   const { width, height } = useWindowDimensions();
-  const progress = useProgress(open);
+  const progress = useProgress(open, SHEET);
   const { inset } = useKeyboardInset();
   const insets = useSafeAreaInsets();
 
@@ -72,12 +73,12 @@ export function SheetSurface({
 
   // A reopen during the exit animation must not start from the dismissed offset.
   useEffect(() => {
-    if (open) position.value = withTiming(hidden[index], { duration: 150 });
+    if (open) position.value = withTiming(hidden[index], timing(SLIDE));
   }, [open, position, hidden, index]);
   useEffect(() => {
     if (landed.current === index) return;
     landed.current = index;
-    position.value = withTiming(hidden[index], { duration: 150 });
+    position.value = withTiming(hidden[index], timing(SLIDE));
   }, [index, hidden, position]);
 
   const release = useCallback(
@@ -89,7 +90,7 @@ export function SheetSurface({
       }
       landed.current = result.index;
       setIndex(result.index);
-      position.value = withSpring(hidden[result.index]);
+      position.value = withTiming(hidden[result.index], timing(SLIDE));
     },
     [hidden, sizes, extent, position, setOpen, setIndex],
   );

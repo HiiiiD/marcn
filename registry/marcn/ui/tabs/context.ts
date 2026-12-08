@@ -9,3 +9,6 @@ export function useTabs() {
   if (!ctx) throw new Error('Tabs parts must be used within Tabs');
   return ctx;
 }
+
+export type TabRect = { x: number; y: number; width: number; height: number };
+export const TabsListContext = createContext<((value: string, rect: TabRect) => void) | null>(null);

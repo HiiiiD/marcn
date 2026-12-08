@@ -1,8 +1,9 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View, type AccessibilityActionEvent, type LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming, useReducedMotion } from 'react-native-reanimated';
 import { CircleCheck, CircleX, Info, TriangleAlert, type LucideIcon } from 'lucide-react-native';
+import { MOVE, SLIDE, timing } from '@/registry/marcn/lib/motion';
 import { useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
 import { dampenDrag, edgeSign, swipeOutcome, type StackItem, type ToastPosition } from '@/registry/marcn/ui/sonner/stack';
 import { dismissToast, removeToast, type ToastData, type ToastId, type ToastType } from '@/registry/marcn/ui/sonner/store';
@@ -13,7 +14,6 @@ import { Text } from '@/registry/marcn/ui/text';
 
 export const TOAST_EXIT_MS = 200;
 const ENTER_OFFSET = 24;
-const MOVE = { duration: 250 };
 const DISMISS_ACTIONS = [{ name: 'dismiss', label: 'Dismiss' }];
 
 const ICONS: Partial<Record<ToastType, LucideIcon>> = {
@@ -59,6 +59,7 @@ export type ToastViewProps = {
 
 export function ToastView({ toast, layout, position, duration, paused, onMeasure, onTouch, onTap }: ToastViewProps) {
   const { id, dismissed } = toast;
+  const reduced = useReducedMotion();
   const dir = edgeSign(position);
   // A dismissed toast exits from where it last sat; its fresh layout (computed without it) would be wrong.
   const frozen = useRef(layout);
@@ -72,16 +73,16 @@ export function ToastView({ toast, layout, position, duration, paused, onMeasure
 
   useEffect(() => {
     const target = frozen.current;
-    ty.value = withTiming(dismissed ? target.translateY - dir * ENTER_OFFSET : target.translateY, MOVE);
-    scale.value = withTiming(target.scale, MOVE);
-    opacity.value = withTiming(dismissed ? 0 : target.opacity, { duration: dismissed ? TOAST_EXIT_MS : MOVE.duration });
+    ty.value = withTiming(dismissed ? target.translateY - dir * ENTER_OFFSET : target.translateY, timing(SLIDE));
+    scale.value = withTiming(target.scale, timing(SLIDE));
+    opacity.value = withTiming(dismissed ? 0 : target.opacity, timing(dismissed ? { ...SLIDE, duration: TOAST_EXIT_MS } : SLIDE));
   }, [layout, dismissed, dir, ty, scale, opacity]);
 
   useEffect(() => {
     if (!dismissed) return;
-    const timer = setTimeout(() => removeToast(id), TOAST_EXIT_MS);
+    const timer = setTimeout(() => removeToast(id), reduced ? 0 : TOAST_EXIT_MS);
     return () => clearTimeout(timer);
-  }, [dismissed, id]);
+  }, [dismissed, id, reduced]);
 
   useToastTimer({
     duration: toast.type === 'loading' ? Infinity : (toast.duration ?? duration),
@@ -106,8 +107,8 @@ export function ToastView({ toast, layout, position, duration, paused, onMeasure
     })
     .onEnd((e) => {
       if (swipeOutcome({ ...e, position }) === 'dismiss') return dismissToast(id);
-      offsetX.value = withSpring(0);
-      offsetY.value = withSpring(0);
+      offsetX.value = withTiming(0, timing(MOVE));
+      offsetY.value = withTiming(0, timing(MOVE));
     })
     .onFinalize(() => onTouch(id, false));
 

@@ -1,5 +1,7 @@
-import { useState } from 'react';
-import { Pressable, type PressableProps } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, type PressableProps, type ViewStyle } from 'react-native';
+import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { MOVE, timing } from '@/registry/marcn/lib/motion';
 import { renderElement } from '@/registry/marcn/lib/render';
 import { useStyles } from '@/registry/marcn/lib/theme';
 import { useControllableState } from '@/registry/marcn/lib/use-controllable-state';
@@ -8,6 +10,11 @@ import { createStyles } from '@/registry/marcn/ui/toggle/styles';
 import type { ToggleProps } from '@/registry/marcn/ui/toggle/types';
 
 export * from '@/registry/marcn/ui/toggle/types';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+// A transparent rest color blended in RGB would pass through black, so fade the target's own color instead.
+const faded = (color: string) => (/^#[0-9a-f]{6}$/i.test(color) ? `${color}00` : color);
 
 export function Toggle({
   pressed: pressedProp,
@@ -27,7 +34,22 @@ export function Toggle({
   const s = useStyles(createStyles);
   const [on, setOn] = useControllableState({ value: pressedProp, defaultValue: defaultPressed, onChange: onPressedChange });
   const [touch, setTouch] = useState(false);
+  const onValue = useSharedValue(on ? 1 : 0);
+  const touchValue = useSharedValue(0);
   const content = typeof children === 'string' || typeof children === 'number' ? <Text>{children}</Text> : children;
+  const rest: ViewStyle = StyleSheet.flatten(s.variant[variant]);
+  const restColor = String(rest.backgroundColor ?? 'transparent');
+  const touchColor = String(s.base.touch.backgroundColor);
+  const onColor = String(s.base.on.backgroundColor);
+
+  useEffect(() => {
+    if (!render) onValue.value = withTiming(on ? 1 : 0, timing(MOVE));
+  }, [on, onValue, render]);
+
+  const eased = useAnimatedStyle(() => {
+    const off = interpolateColor(touchValue.value, [0, 1], [restColor === 'transparent' ? faded(touchColor) : restColor, touchColor]);
+    return { backgroundColor: interpolateColor(onValue.value, [0, 1], [off, onColor]) };
+  });
   const layers = (isTouch: boolean) => [
     s.base.root,
     s.variant[variant],
@@ -45,23 +67,29 @@ export function Toggle({
   if (!render) {
     return (
       <TextStyleContext.Provider value={on ? s.text.on : s.text.off}>
-        <Pressable
+        <AnimatedPressable
           accessibilityRole="button"
           accessibilityState={{ selected: on, disabled: !!disabled }}
           disabled={disabled}
-          style={({ pressed: isTouch }) => layers(isTouch)}
+          style={[s.base.root, s.variant[variant], s.size[size], eased, disabled && s.base.disabled, style]}
           {...props}
           onPress={handlePress}
-          onPressIn={onPressIn}
-          onPressOut={onPressOut}
+          onPressIn={(e) => {
+            touchValue.value = withTiming(1, timing(MOVE));
+            onPressIn?.(e);
+          }}
+          onPressOut={(e) => {
+            touchValue.value = withTiming(0, timing(MOVE));
+            onPressOut?.(e);
+          }}
         >
           {content}
-        </Pressable>
+        </AnimatedPressable>
       </TextStyleContext.Provider>
     );
   }
 
-  // A rendered element may not accept Pressable's function style, so touch state is tracked here.
+  // A rendered element may not accept an animated style, so touch state is tracked here.
   return (
     <TextStyleContext.Provider value={on ? s.text.on : s.text.off}>
       {renderElement(
