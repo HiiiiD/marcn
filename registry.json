@@ -201,9 +201,18 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Determinate progress bar (0-100).",
-      "registryDependencies": ["@marcn/theme"],
-      "files": [{ "path": "registry/marcn/ui/progress.tsx", "type": "registry:ui" }]
+      "description": "Progress bar with track, animated indicator, label and value parts.",
+      "registryDependencies": ["@marcn/theme", "@marcn/render", "@marcn/text", "@marcn/motion"],
+      "dependencies": ["react-native-reanimated@4.5.1"],
+      "files": [
+        { "path": "registry/marcn/ui/progress/index.tsx", "type": "registry:ui" },
+        { "path": "registry/marcn/ui/progress/context.ts", "type": "registry:ui" },
+        { "path": "registry/marcn/ui/progress/indicator.tsx", "type": "registry:ui" },
+        { "path": "registry/marcn/ui/progress/label.tsx", "type": "registry:ui" },
+        { "path": "registry/marcn/ui/progress/styles.ts", "type": "registry:ui" },
+        { "path": "registry/marcn/ui/progress/track.tsx", "type": "registry:ui" },
+        { "path": "registry/marcn/ui/progress/value.tsx", "type": "registry:ui" }
+      ]
     },
     {
       "name": "use-controllable-state",

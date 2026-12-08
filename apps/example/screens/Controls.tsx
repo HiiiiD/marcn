@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
-import { Progress } from '@/components/ui/progress';
+import { Progress, ProgressLabel, ProgressValue } from '@/components/ui/progress';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
@@ -54,6 +54,10 @@ export function Controls() {
       </Section>
       <Section title="Progress">
         <Progress value={progress} />
+        <Progress value={progress}>
+          <ProgressLabel>Uploading</ProgressLabel>
+          <ProgressValue />
+        </Progress>
         <Button onPress={() => setProgress((p) => (p >= 100 ? 0 : p + 10))}>
           <Text>Add 10 ({progress}%)</Text>
         </Button>
