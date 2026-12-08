@@ -38,8 +38,15 @@
       "type": "registry:ui",
       "title": "Text",
       "description": "Typography with shadcn variants. Also exports TextStyleContext for parents that restyle child text.",
-      "registryDependencies": ["@marcn/theme", "@marcn/render"],
+      "registryDependencies": ["@marcn/theme", "@marcn/render", "@marcn/font-scale"],
       "files": [{ "path": "registry/marcn/ui/text.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "font-scale",
+      "type": "registry:ui",
+      "title": "Font scale",
+      "description": "Opt-in FontScaleProvider that remounts Text when the system font size changes while the app is running.",
+      "files": [{ "path": "registry/marcn/ui/font-scale.tsx", "type": "registry:ui" }]
     },
     {
       "name": "button",

@@ -2,7 +2,7 @@ import type { ReactNode, Ref, ComponentRef } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type PressableProps, type StyleProp, type TextInputProps, type ViewProps, type ViewStyle } from 'react-native';
 import { X } from 'lucide-react-native';
 import { mergeRefs } from '@/registry/marcn/lib/render';
-import { useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
+import { useFontStyle, useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
 import { Icon } from '@/registry/marcn/ui/icon';
 import { Text, TextStyleContext, type TextProps } from '@/registry/marcn/ui/text';
 import { useCombobox } from '@/registry/marcn/ui/combobox/context';
@@ -93,6 +93,7 @@ export function ComboboxChipsInput({ style, onKeyPress, ...rest }: ComboboxChips
   const f = useStyles(createFieldStyles);
   const combobox = useCombobox();
   const { props } = useComboboxInputProps(rest);
+  const resolved = useFontStyle([f.input, s.input, style]);
   return (
     <TextInput
       {...props}
@@ -100,7 +101,7 @@ export function ComboboxChipsInput({ style, onKeyPress, ...rest }: ComboboxChips
         if (e.nativeEvent.key === 'Backspace' && combobox.inputValue === '') combobox.removeLast();
         onKeyPress?.(e);
       }}
-      style={[f.input, s.input, style]}
+      style={resolved}
     />
   );
 }

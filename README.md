@@ -44,7 +44,7 @@ Components install with a shared `theme.ts` in your `lib` alias. Edit its tokens
 
 ## Components
 
-`icon`, `text`, `button`, `badge`, `card`, `input`, `textarea`, `label`, `alert`, `skeleton`, `separator`, `spinner`, `empty`, `item`, `avatar`, `switch`, `checkbox`, `radio-group`, `progress`, `collapsible`, `accordion`, `tabs`, `toggle`, `toggle-group`, `slider`, `dialog`, `popover`, `sheet`, `drawer`, `alert-dialog`, `tooltip`, `dropdown-menu`, `context-menu`, `select`, `combobox`, `command`, `calendar`, `date-picker`, `input-otp`, `field`, `form-hook-form`, `form-tanstack`, `sonner`, `breadcrumb`, `pagination`, `table`, `data-table`, `button-group`, `input-group`, `scroll-area`, `carousel`, `chart`, `aspect-ratio`, plus the `theme`, `render`, `scale`, `use-controllable-state`, `search-filter`, `popover-position`, `back-stack`, `motion`, `use-presence`, `use-keyboard-inset` and `use-anchored-position` lib items. `portal`, `overlay` and `menu` (shared infrastructure with JSX) are `ui` items.
+`icon`, `text`, `button`, `badge`, `card`, `input`, `textarea`, `label`, `alert`, `skeleton`, `separator`, `spinner`, `empty`, `item`, `avatar`, `switch`, `checkbox`, `radio-group`, `progress`, `collapsible`, `accordion`, `tabs`, `toggle`, `toggle-group`, `slider`, `dialog`, `popover`, `sheet`, `drawer`, `alert-dialog`, `tooltip`, `dropdown-menu`, `context-menu`, `select`, `combobox`, `command`, `calendar`, `date-picker`, `input-otp`, `field`, `form-hook-form`, `form-tanstack`, `sonner`, `breadcrumb`, `pagination`, `table`, `data-table`, `button-group`, `input-group`, `scroll-area`, `carousel`, `chart`, `aspect-ratio`, plus the `theme`, `render`, `scale`, `use-controllable-state`, `search-filter`, `popover-position`, `back-stack`, `motion`, `use-presence`, `use-keyboard-inset` and `use-anchored-position` lib items. `portal`, `overlay`, `menu` and `font-scale` (shared infrastructure with JSX) are `ui` items.
 
 Components are designed to be edited in place: once added, the code is yours.
 
@@ -132,6 +132,25 @@ Dialogs, alert dialogs, popovers, menus, tooltips and comboboxes fade and zoom f
 ## Typography, Aspect Ratio, Scale
 
 `Text` covers shadcn's typography: `h1`-`h4`, `p`, `lead`, `large`, `small`, `muted`, `blockquote` (italic, left border) and `code` (inline, monospace on a muted background). Lists have no component; render bullets in `Text`. `AspectRatio` takes `ratio` (default 1), is full width and accepts `render`.
+
+### Custom fonts and live font size
+
+React Native ignores `fontWeight` for custom fonts that ship one file per weight. Register a resolver once, before the first render; `Text`, `Input`, `Textarea` and the combobox inputs pass their flattened style through it, so every variant picks the right file. Without a resolver styles pass through untouched.
+
+```tsx
+import { setFontResolver } from '@/lib/theme';
+
+const families = { '400': 'Inter_400Regular', '500': 'Inter_500Medium', '600': 'Inter_600SemiBold', '800': 'Inter_800ExtraBold' };
+
+setFontResolver(({ fontWeight, fontStyle, ...style }) => ({
+  ...style,
+  fontFamily: style.fontFamily ?? families[fontWeight ?? '400'] ?? families['400'],
+}));
+```
+
+Keeping an existing `fontFamily` leaves the `code` variant monospace. The resolver also receives `fontStyle`, so it can pick italic files.
+
+Android can keep stale text measurements when the user changes the system font size while the app runs. Wrap your app in the optional `FontScaleProvider` (`font-scale` item) and every `Text` remounts when `PixelRatio.getFontScale()` changes (checked on `Dimensions` changes and when the app becomes active). Without the provider nothing changes.
 
 `scale` is optional and not used by any component. It exports `scale`, `moderateScale` and `font`, which size values relative to a design frame width (`GUIDELINE_WIDTH`, 390 by default; `MAX_SCALE_WIDTH` keeps tablets phone-sized). To opt in, wrap your theme tokens, for example `fontSize: { base: font(16) }`. It is separate from the OS font scale (`allowFontScaling`). The `font` +-0.5 platform nudge is tuned per font family.
 

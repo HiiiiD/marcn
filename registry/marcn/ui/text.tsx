@@ -1,7 +1,8 @@
-import { createContext, useContext, type Ref } from 'react';
+import { createContext, Fragment, useContext, type Ref } from 'react';
 import { Platform, StyleSheet, Text as RNText, type TextProps as RNTextProps, type TextStyle } from 'react-native';
+import { useFontScaleKey } from '@/registry/marcn/ui/font-scale';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
-import { useStyles, type Theme } from '@/registry/marcn/lib/theme';
+import { useFontStyle, useStyles, type Theme } from '@/registry/marcn/lib/theme';
 
 export type TextVariant = 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'lead' | 'large' | 'small' | 'muted' | 'blockquote' | 'code';
 export type TextProps = RNTextProps & { variant?: TextVariant; render?: RenderProp<RNTextProps>; ref?: Ref<RNText> };
@@ -34,5 +35,8 @@ const createStyles = (t: Theme) =>
 export function Text({ variant, style, render, ...props }: TextProps) {
   const s = useStyles(createStyles);
   const inherited = useContext(TextStyleContext);
-  return renderElement(RNText, render, { style: [s.base, inherited, variant && s[variant], style], ...props } as RNTextProps);
+  const fontScaleKey = useFontScaleKey();
+  const resolved = useFontStyle([s.base, inherited, variant && s[variant], style]);
+  const element = renderElement(RNText, render, { style: resolved, ...props } as RNTextProps);
+  return fontScaleKey === undefined ? element : <Fragment key={fontScaleKey}>{element}</Fragment>;
 }

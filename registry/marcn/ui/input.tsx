@@ -2,7 +2,7 @@ import { useEffect, type Ref, type ComponentRef } from 'react';
 import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { MOVE, timing } from '@/registry/marcn/lib/motion';
-import { useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
+import { useFontStyle, useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
 
 export type InputProps = TextInputProps & {
   disabled?: boolean;
@@ -17,7 +17,6 @@ const createStyles = (t: Theme) =>
     input: {
       height: 36,
       borderWidth: 1,
-      borderColor: t.colors.input,
       borderRadius: t.radius.md,
       paddingHorizontal: t.spacing[3],
       paddingVertical: 0,
@@ -43,6 +42,7 @@ export function Input({ style, disabled, onFocus, onBlur, editable, 'aria-invali
       [interpolateColor(focus.value, [0, 1], [colors.input, colors.ring]), colors.destructive],
     ),
   }));
+  const resolved = useFontStyle([s.input, disabled && s.disabled, style]);
   return (
     <AnimatedTextInput
       placeholderTextColor={colors.mutedForeground}
@@ -56,7 +56,7 @@ export function Input({ style, disabled, onFocus, onBlur, editable, 'aria-invali
         focus.value = withTiming(0, timing(MOVE));
         onBlur?.(e);
       }}
-      style={[s.input, border, disabled && s.disabled, style]}
+      style={[border, resolved]}
       {...props}
     />
   );
