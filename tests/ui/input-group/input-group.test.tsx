@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { TextInput, View } from 'react-native';
 import {
   InputGroup,
@@ -70,7 +70,7 @@ test('textarea control joins the group the same way', () => {
 });
 
 test('pressing a non-button addon focuses the control', () => {
-  const ref = createRef<TextInput>();
+  const ref = createRef<ComponentRef<typeof TextInput>>();
   render(
     <InputGroup>
       <InputGroupAddon testID="addon">
@@ -128,7 +128,7 @@ test('controls throw a clear error outside a group', () => {
 });
 
 test('group ref reaches the view', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(<InputGroup ref={ref} />);
   expect(ref.current).not.toBeNull();
 });

@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { mergeProps, mergeRefs, renderElement } from '@/registry/marcn/lib/render';
@@ -83,8 +83,8 @@ test('single ref is passed through untouched', () => {
 });
 
 test('refs reach the real host through renderElement', () => {
-  const ours = createRef<View>();
-  const theirs = createRef<View>();
+  const ours = createRef<ComponentRef<typeof View>>();
+  const theirs = createRef<ComponentRef<typeof View>>();
   render(renderElement(View, <View ref={theirs} testID="x" />, { ref: ours }));
   expect(ours.current).not.toBeNull();
   expect(theirs.current).toBe(ours.current);

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import { View } from 'react-native';
 import {
   addMonths,
@@ -90,7 +90,7 @@ export function Calendar(props: CalendarProps) {
     return asArray(selected).some((d) => isSameDay(d, date)) ? 'selected' : undefined;
   };
 
-  const bodyRef = useRef<View>(null);
+  const bodyRef = useRef<ComponentRef<typeof View>>(null);
   const drag = useRangeDrag(bodyRef, { enabled: !!range?.from && !range.to, isDisabled, onHover: setHover, onCommit: select });
 
   const header = {

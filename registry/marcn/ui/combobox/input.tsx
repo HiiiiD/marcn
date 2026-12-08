@@ -1,4 +1,4 @@
-import { useContext, useState, type Ref } from 'react';
+import { useContext, useState, type Ref, type ComponentRef } from 'react';
 import { TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
 import { useStyles } from '@/registry/marcn/lib/theme';
 import { ComboboxClear } from '@/registry/marcn/ui/combobox/clear';
@@ -11,7 +11,7 @@ export type ComboboxInputProps = TextInputProps &
     showTrigger?: boolean;
     showClear?: boolean;
     containerStyle?: StyleProp<ViewStyle>;
-    ref?: Ref<TextInput>;
+    ref?: Ref<ComponentRef<typeof TextInput>>;
   };
 
 export function ComboboxInput({

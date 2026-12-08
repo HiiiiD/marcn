@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, type ReactNode, type RefObject, type ComponentRef } from 'react';
 import { AccessibilityInfo, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useBackDismiss } from '@/registry/marcn/lib/back-stack';
@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
   content: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, pointerEvents: 'box-none' },
 });
 
-function focusNode(ref: RefObject<View | null>) {
+function focusNode(ref: RefObject<ComponentRef<typeof View> | null>) {
   if (ref.current) AccessibilityInfo.sendAccessibilityEvent?.(ref.current, 'focus');
 }
 
@@ -26,7 +26,7 @@ export type OverlayProps = {
   dismissable?: boolean;
   dismissOnBackdrop?: boolean;
   onBackdropPress?: () => void;
-  initialFocusRef?: RefObject<View | null>;
+  initialFocusRef?: RefObject<ComponentRef<typeof View> | null>;
 };
 
 export function Overlay({
@@ -75,13 +75,13 @@ type LayerProps = {
   dismissOnBackdrop: boolean;
   onBackdropPress?: () => void;
   onClose: () => void;
-  initialFocusRef?: RefObject<View | null>;
+  initialFocusRef?: RefObject<ComponentRef<typeof View> | null>;
   children: ReactNode;
 };
 
 function OverlayLayer({ open, scrim, dismissable, dismissOnBackdrop, onBackdropPress, onClose, initialFocusRef, children }: LayerProps) {
   const progress = useProgress(open);
-  const rootRef = useRef<View>(null);
+  const rootRef = useRef<ComponentRef<typeof View>>(null);
   const dismiss = useCallback(() => {
     if (dismissable) onClose();
   }, [dismissable, onClose]);

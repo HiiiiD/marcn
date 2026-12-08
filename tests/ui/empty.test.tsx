@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react-native';
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { View } from 'react-native';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/registry/marcn/ui/empty';
 import { lightColors } from '@/registry/marcn/lib/theme';
@@ -82,7 +82,7 @@ test('caller style wins', () => {
 });
 
 test('render element keeps styles and ref reaches host', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(<Empty ref={ref} render={<View testID="r" />} />);
   expect(screen.getByTestId('r')).toHaveStyle({ gap: 24 });
   expect(ref.current).not.toBeNull();

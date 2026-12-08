@@ -1,4 +1,4 @@
-import { useContext, useRef } from 'react';
+import { useContext, useRef, type ComponentRef } from 'react';
 import { View } from 'react-native';
 import { Check } from 'lucide-react-native';
 import { MenuItemRow, type MenuItemRowProps } from '@/registry/marcn/ui/menu/menu-item';
@@ -11,7 +11,7 @@ export type ComboboxItemProps = Omit<MenuItemRowProps, 'onPress' | 'indicator' |
 export function ComboboxItem({ value, disabled, children, ref, onLayout, accessibilityState, ...props }: ComboboxItemProps) {
   const combobox = useCombobox();
   const scrollIntoView = useContext(ScrollContext);
-  const rowRef = useRef<View>(null);
+  const rowRef = useRef<ComponentRef<typeof View>>(null);
   const scrolled = useRef(false);
   const selected = combobox.isSelected(value);
   const first = combobox.selected[0]?.value === value;

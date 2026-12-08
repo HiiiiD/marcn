@@ -1,9 +1,9 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import { View, type ViewProps } from 'react-native';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
 import { useTabs } from '@/registry/marcn/ui/tabs/context';
 
-export type TabsContentProps = ViewProps & { value: string; forceMount?: boolean; render?: RenderProp<ViewProps>; ref?: Ref<View> };
+export type TabsContentProps = ViewProps & { value: string; forceMount?: boolean; render?: RenderProp<ViewProps>; ref?: Ref<ComponentRef<typeof View>> };
 
 export function TabsContent({ value, forceMount, render, ...props }: TabsContentProps) {
   const ctx = useTabs();

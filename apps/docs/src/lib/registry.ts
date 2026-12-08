@@ -4,13 +4,17 @@ export type Item = {
   name: string;
   title: string;
   description: string;
-  snackId: string | null;
   kind: 'components' | 'utilities';
   dependencies: string[];
   registryDependencies: string[];
 };
 export type ItemFile = { path: string; code: string; html: string };
 export type Snippet = { code: string; html: string };
+export type SnackData = {
+  files: Record<string, { type: 'CODE'; contents: string }>;
+  dependencies: string;
+  sdkVersion: string;
+};
 export type ApiProp = {
   name: string;
   type: string;
@@ -23,6 +27,7 @@ export type Usage = { import: Snippet; jsx: Snippet; composition: string | null;
 export type ItemData = {
   files: ItemFile[];
   example: Snippet | null;
+  snack: SnackData | null;
   usage: Usage | null;
   api: ApiPart[];
 };

@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { act, fireEvent, isHiddenFromAccessibility, render, screen } from '@testing-library/react-native';
 import { PortalHost } from '@/registry/marcn/ui/portal';
@@ -7,7 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger, type TooltipContentProps, type
 type Measure = (cb: (x: number, y: number, w: number, h: number) => void) => void;
 
 function setup(root: TooltipProps = {}, content: TooltipContentProps = {}, measure?: Measure) {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   const view = render(
     <PortalHost>
       <Text>App</Text>

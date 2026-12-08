@@ -1,11 +1,11 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import { StyleSheet, View, type ViewProps } from 'react-native';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
 import { useStyles, type Theme } from '@/registry/marcn/lib/theme';
 import { Text, TextStyleContext } from '@/registry/marcn/ui/text';
 
 export type BadgeVariant = 'default' | 'secondary' | 'destructive' | 'outline';
-export type BadgeProps = ViewProps & { variant?: BadgeVariant; render?: RenderProp<ViewProps>; ref?: Ref<View> };
+export type BadgeProps = ViewProps & { variant?: BadgeVariant; render?: RenderProp<ViewProps>; ref?: Ref<ComponentRef<typeof View>> };
 
 const createStyles = (t: Theme) => {
   const text = { fontSize: t.fontSize.xs, fontWeight: t.fontWeight.medium };

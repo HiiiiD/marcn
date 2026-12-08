@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import type { ScrollView, ScrollViewProps, View, ViewProps } from 'react-native';
 import type { CarouselAlign } from '@/registry/marcn/ui/carousel/math';
 
@@ -11,7 +11,7 @@ export type CarouselProps = ViewProps & {
   index?: number;
   defaultIndex?: number;
   onIndexChange?: (index: number) => void;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
-export type CarouselContentProps = Omit<ScrollViewProps, 'horizontal'> & { ref?: Ref<ScrollView> };
-export type CarouselItemProps = ViewProps & { basis?: number; ref?: Ref<View> };
+export type CarouselContentProps = Omit<ScrollViewProps, 'horizontal'> & { ref?: Ref<ComponentRef<typeof ScrollView>> };
+export type CarouselItemProps = ViewProps & { basis?: number; ref?: Ref<ComponentRef<typeof View>> };

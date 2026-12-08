@@ -1,10 +1,10 @@
-import { useEffect, useRef, type ReactNode, type Ref } from 'react';
+import { useEffect, useRef, type ReactNode, type Ref, type ComponentRef } from 'react';
 import { Pressable, type PressableProps, type View } from 'react-native';
 import { asText } from '@/registry/marcn/ui/overlay/overlay-root';
 import { mergeRefs, renderElement, type RenderProp } from '@/registry/marcn/lib/render';
 import { useTooltip } from '@/registry/marcn/ui/tooltip/context';
 
-export type TooltipTriggerProps = PressableProps & { render?: RenderProp<PressableProps, { open: boolean }>; ref?: Ref<View> };
+export type TooltipTriggerProps = PressableProps & { render?: RenderProp<PressableProps, { open: boolean }>; ref?: Ref<ComponentRef<typeof View>> };
 
 export function TooltipTrigger({ render, onLongPress, onPressOut, ref, children, ...props }: TooltipTriggerProps) {
   const ctx = useTooltip();

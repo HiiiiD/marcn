@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import { View, type ViewProps } from 'react-native';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
 import { useControllableState } from '@/registry/marcn/lib/use-controllable-state';
@@ -14,7 +14,7 @@ export type CollapsibleProps = ViewProps & {
   onOpenChange?: (open: boolean) => void;
   disabled?: boolean;
   render?: RenderProp<ViewProps, CollapsibleState>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export function Collapsible({ open: openProp, defaultOpen = false, onOpenChange, disabled = false, render, ...props }: CollapsibleProps) {

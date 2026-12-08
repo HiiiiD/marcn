@@ -1,4 +1,4 @@
-import { useEffect, type Ref } from 'react';
+import { useEffect, type Ref, type ComponentRef } from 'react';
 import { StyleSheet, type LayoutChangeEvent, type View, type ViewProps } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { asText } from '@/registry/marcn/ui/overlay/overlay-root';
@@ -24,7 +24,7 @@ const createStyles = (t: Theme) => ({
   text: StyleSheet.create({ base: { color: t.colors.background, fontSize: t.fontSize.xs } }),
 });
 
-export type TooltipContentProps = ViewProps & AnchoredOptions & { render?: RenderProp<ViewProps>; ref?: Ref<View> };
+export type TooltipContentProps = ViewProps & AnchoredOptions & { render?: RenderProp<ViewProps>; ref?: Ref<ComponentRef<typeof View>> };
 
 export function TooltipContent({ children, ...props }: TooltipContentProps) {
   const ctx = useTooltip();

@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { Dimensions, StyleSheet, Text, View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { PortalHost } from '@/registry/marcn/ui/portal';
@@ -9,7 +9,7 @@ import {
 } from '@/registry/marcn/ui/context-menu';
 
 function setup(children?: React.ReactNode, trigger: ContextMenuTriggerProps = {}, root: ContextMenuProps = {}) {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(
     <PortalHost>
       <Text>App</Text>
@@ -200,7 +200,7 @@ test('a disabled trigger ignores the accessibility action', () => {
 
 test('a programmatic reopen anchors to the trigger, not the last touch point', () => {
   jest.useFakeTimers();
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   const tree = (open: boolean) => (
     <PortalHost>
       <ContextMenu open={open}>

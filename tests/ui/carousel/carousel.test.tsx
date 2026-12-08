@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { createRef, useEffect } from 'react';
+import { createRef, useEffect, type ComponentRef } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react-native';
 import { I18nManager, ScrollView, Text as RNText } from 'react-native';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/registry/marcn/ui/carousel';
@@ -22,7 +22,7 @@ function setup({
   props = {},
   contentProps = {},
 }: { count?: number; viewport?: number; size?: number; gap?: number; props?: Record<string, unknown>; contentProps?: Record<string, unknown> } = {}) {
-  const scrollRef = createRef<ScrollView>();
+  const scrollRef = createRef<ComponentRef<typeof ScrollView>>();
   render(
     <Carousel gap={gap} {...props}>
       <CarouselContent testID="content" ref={scrollRef} {...contentProps}>
@@ -144,7 +144,7 @@ test('useCarousel exposes scrollTo that moves to the slide offset', () => {
     api = useCarousel();
     return null;
   }
-  const scrollRef = createRef<ScrollView>();
+  const scrollRef = createRef<ComponentRef<typeof ScrollView>>();
   render(
     <Carousel gap={16}>
       <Probe />
@@ -167,7 +167,7 @@ test('useCarousel exposes scrollTo that moves to the slide offset', () => {
 
 test('controlled index scrolls to that slide and does not bounce a clamped tail', () => {
   const onIndexChange = jest.fn();
-  const scrollRef = createRef<ScrollView>();
+  const scrollRef = createRef<ComponentRef<typeof ScrollView>>();
   const tree = (index: number) => (
     <Carousel gap={16} index={index} onIndexChange={onIndexChange}>
       <CarouselContent testID="c" ref={scrollRef}>
@@ -200,7 +200,7 @@ test('useCarousel outside a Carousel throws', () => {
 });
 
 function withButtons(props: Record<string, unknown> = {}) {
-  const scrollRef = createRef<ScrollView>();
+  const scrollRef = createRef<ComponentRef<typeof ScrollView>>();
   render(
     <Carousel gap={16} {...props}>
       <CarouselContent testID="c" ref={scrollRef}>
@@ -293,7 +293,7 @@ test('nested scrolling is enabled so vertical carousels scroll inside a vertical
 });
 
 function mount(props: Record<string, unknown>, count = 4) {
-  const scrollRef = createRef<ScrollView>();
+  const scrollRef = createRef<ComponentRef<typeof ScrollView>>();
   const tree = (n: number) => (
     <Carousel gap={16} {...props}>
       <CarouselContent testID="c" ref={scrollRef}>
@@ -411,7 +411,7 @@ describe('RTL (Android mirrors item x and reports physical scrollX)', () => {
   const mirrored = (i: number) => 448 - i * 116 - 100;
 
   function rtlSetup(props: Record<string, unknown> = {}) {
-    const scrollRef = createRef<ScrollView>();
+    const scrollRef = createRef<ComponentRef<typeof ScrollView>>();
     render(
       <Carousel gap={16} {...props}>
         <CarouselContent testID="c" ref={scrollRef}>

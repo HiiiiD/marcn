@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react-native';
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { View } from 'react-native';
 import { Badge } from '@/registry/marcn/ui/badge';
 import { Text } from '@/registry/marcn/ui/text';
@@ -44,8 +44,8 @@ test('render function receives view props', () => {
 });
 
 test('ref reaches the host, with and without render', () => {
-  const plain = createRef<View>();
-  const rendered = createRef<View>();
+  const plain = createRef<ComponentRef<typeof View>>();
+  const rendered = createRef<ComponentRef<typeof View>>();
   render(<><Badge ref={plain}>a</Badge><Badge ref={rendered} render={<View />}>b</Badge></>);
   expect(plain.current).not.toBeNull();
   expect(rendered.current).not.toBeNull();

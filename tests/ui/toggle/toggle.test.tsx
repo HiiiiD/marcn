@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { Pressable, View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { lightColors } from '@/registry/marcn/lib/theme';
@@ -64,7 +64,7 @@ test('caller style is applied last', () => {
 });
 
 test('render function gets props and state; ref reaches the host', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   const renderFn = jest.fn((props: object, _state?: unknown) => <Pressable testID="custom" {...props} />);
   render(
     <Toggle ref={ref} render={renderFn} defaultPressed>

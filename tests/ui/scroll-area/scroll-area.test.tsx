@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { ScrollView, Text as RNText, View } from 'react-native';
 import { ScrollArea, ScrollBar } from '@/registry/marcn/ui/scroll-area';
 import { lightColors } from '@/registry/marcn/lib/theme';
@@ -74,7 +74,7 @@ test('caller handlers still run and the ref reaches the ScrollView', () => {
   const onScroll = jest.fn();
   const onLayout = jest.fn();
   const onContentSizeChange = jest.fn();
-  const ref = createRef<ScrollView>();
+  const ref = createRef<ComponentRef<typeof ScrollView>>();
   render(
     <ScrollArea testID="sv" ref={ref} onScroll={onScroll} onLayout={onLayout} onContentSizeChange={onContentSizeChange}>
       <RNText>x</RNText>

@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, type Ref } from 'react';
+import { createContext, useContext, useMemo, type Ref, type ComponentRef } from 'react';
 import { StyleSheet, View, type ViewProps } from 'react-native';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
 import { useStyles, type Theme } from '@/registry/marcn/lib/theme';
@@ -30,7 +30,7 @@ export type FieldProps = ViewProps & {
   invalid?: boolean;
   disabled?: boolean;
   render?: RenderProp<ViewProps, FieldState>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export function Field({ orientation = 'vertical', invalid = false, disabled = false, style, render, ...props }: FieldProps) {

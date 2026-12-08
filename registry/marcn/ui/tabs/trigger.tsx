@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import { Pressable, type PressableProps, type StyleProp, type View, type ViewStyle } from 'react-native';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
 import { useStyles } from '@/registry/marcn/lib/theme';
@@ -11,7 +11,7 @@ export type TabsTriggerProps = Omit<PressableProps, 'style'> & {
   value: string;
   style?: StyleProp<ViewStyle>;
   render?: RenderProp<PressableProps, TabsTriggerState>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export function TabsTrigger({ value, style, disabled, render, children, onPress, ...props }: TabsTriggerProps) {

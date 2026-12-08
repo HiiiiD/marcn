@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger, type CollapsibleProps } from '@/registry/marcn/ui/collapsible';
@@ -88,7 +88,7 @@ test('forceMount keeps closed content mounted but hidden from accessibility', ()
 });
 
 test('trigger render function receives props and state; ref reaches the host', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   const renderFn = jest.fn((props: object, _state?: unknown) => <Pressable testID="custom" {...props} />);
   render(
     <Collapsible defaultOpen>

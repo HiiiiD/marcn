@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import type { View, ViewProps } from 'react-native';
 import type { OverlayProps } from '@/registry/marcn/ui/overlay';
 import type { RenderProp } from '@/registry/marcn/lib/render';
@@ -20,7 +20,7 @@ export type SurfaceProps = ViewProps & {
   /** Drag the sheet from anywhere on its body. Lists inside must be `SheetScrollView`/`SheetFlatList`; set `false` to use other scrollables. */
   dragBody?: boolean;
   render?: RenderProp<ViewProps>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export type SheetContentProps = SurfaceProps & {

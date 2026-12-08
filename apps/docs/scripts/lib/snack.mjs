@@ -11,6 +11,7 @@ const SDK_BUNDLED = new Set([
   'react-native-worklets',
 ]);
 const VERSION_OVERRIDES = { 'lucide-react-native': '0.544.0' };
+export const SDK_VERSION = '54.0.0';
 
 const rel = (from, to) => {
   const r = path.posix.relative(path.posix.dirname(from), to);
@@ -36,6 +37,31 @@ const rewrite = (code, from) =>
     return `${kw}${q}${rel(from, target)}${q}`;
   });
 
+const BARE_IMPORT = /from\s+['"]((?:@[^/'"]+\/)?[^./@'"][^/'"]*)/g;
+const ALWAYS_PRESENT = new Set(['react', 'react-native']);
+
+export function snackDependencies(items, names, example) {
+  const pinned = {};
+  for (const item of items) {
+    for (const dep of item.dependencies || []) {
+      const at = dep.lastIndexOf('@');
+      pinned[dep.slice(0, at)] = dep.slice(at + 1);
+    }
+  }
+  const pkgs = new Set();
+  for (const n of names) {
+    for (const dep of items.find((i) => i.name === n).dependencies || []) pkgs.add(dep.slice(0, dep.lastIndexOf('@')));
+  }
+  for (const m of example.matchAll(BARE_IMPORT)) {
+    if (ALWAYS_PRESENT.has(m[1])) continue;
+    pkgs.add(m[1]);
+    // Peers ride along: the item that ships a package lists them next to it (lucide needs svg).
+    const owner = items.find((i) => (i.dependencies || []).some((d) => d.startsWith(`${m[1]}@`)));
+    for (const dep of owner?.dependencies || []) pkgs.add(dep.slice(0, dep.lastIndexOf('@')));
+  }
+  return [...pkgs].map((pkg) => [pkg, SDK_BUNDLED.has(pkg) ? null : (VERSION_OVERRIDES[pkg] ?? pinned[pkg] ?? null)]);
+}
+
 const closure = (items, name, seen = new Set()) => {
   if (seen.has(name)) return seen;
   seen.add(name);
@@ -51,17 +77,9 @@ export function buildSnack({ root, items, name, example }) {
     wanted.push(m[1]);
   }
   for (const n of wanted) if (items.some((i) => i.name === n)) closure(items, n, names);
+  const dependencies = snackDependencies(items, names, example);
   const raw = {};
-  const dependencies = {};
   for (const n of names) {
-    const item = items.find((i) => i.name === n);
-    for (const dep of item.dependencies || []) {
-      const at = dep.lastIndexOf('@');
-      const pkg = dep.slice(0, at);
-      dependencies[pkg] = SDK_BUNDLED.has(pkg)
-        ? { version: '*' }
-        : { version: VERSION_OVERRIDES[pkg] ?? dep.slice(at + 1) };
-    }
     const built = JSON.parse(fs.readFileSync(path.join(root, 'public', 'r', `${n}.json`), 'utf8'));
     for (const f of built.files) raw[destOf(f.path)] = f.content;
   }
@@ -71,7 +89,7 @@ export function buildSnack({ root, items, name, example }) {
     files[dest] = { type: 'CODE', contents: rewrite(content, dest) };
   }
 
-  const has = (dep) => dependencies[dep] !== undefined;
+  const has = (dep) => dependencies.some(([pkg]) => pkg === dep);
   const imports = [];
   let tree = `<View style={{ flex: 1, backgroundColor: colors.background }}>
         <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 48 }} keyboardShouldPersistTaps="handled">
@@ -107,19 +125,7 @@ export default function App() {
 `,
   };
   files['Example.tsx'] = { type: 'CODE', contents: rewrite(example, 'Example.tsx') };
-  return { files, dependencies };
-}
-
-export async function saveSnack({ name, description, sdkVersion, files, dependencies }) {
-  const res = await fetch('https://exp.host/--/api/v2/snack/save', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Snack-Api-Version': '3.0.0' },
-    body: JSON.stringify({
-      manifest: { name, description, sdkVersion },
-      code: files,
-      dependencies,
-    }),
-  });
-  if (!res.ok) throw new Error(`snack save failed: ${res.status} ${(await res.text()).slice(0, 200)}`);
-  return (await res.json()).id;
+  // A bare name lets Snack pick the version matching its SDK.
+  const deps = dependencies.map(([pkg, version]) => (version ? `${pkg}@${version}` : pkg)).join(',');
+  return { files, dependencies: deps, sdkVersion: SDK_VERSION };
 }

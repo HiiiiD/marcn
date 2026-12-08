@@ -16,12 +16,12 @@ export const Route = createFileRoute("/docs/$kind/$name")({
 });
 
 function ItemPage() {
-  const { item, files, example, usage, api } = Route.useLoaderData();
+  const { item, files, example, snack, usage, api } = Route.useLoaderData();
   return (
     <>
       <H1>{item.title}</H1>
       <Lead>{item.description}</Lead>
-      {item.snackId && example && <SnackPreview id={item.snackId} example={example} />}
+      {snack && example && <SnackPreview name={item.name} snack={snack} example={example} />}
       {usage && <UsageSection usage={usage} />}
       <InstallSection item={item} files={files} />
       <ApiReference api={api} />

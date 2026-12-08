@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import { View, type ViewProps } from 'react-native';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
 import { useStyles } from '@/registry/marcn/lib/theme';
@@ -18,7 +18,7 @@ export type TabsProps = ViewProps & {
   // Accepted for shadcn parity; touch has no focus step, so both modes select on press.
   activationMode?: 'automatic' | 'manual';
   render?: RenderProp<ViewProps>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export function Tabs({ value, defaultValue = '', onValueChange, orientation = 'horizontal', activationMode: _activationMode, render, style, ...props }: TabsProps) {

@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import { StyleSheet, type TextInput, type TextInputProps } from 'react-native';
 import { mergeRefs } from '@/registry/marcn/lib/render';
 import { useTheme, type Theme } from '@/registry/marcn/lib/theme';
@@ -27,7 +27,7 @@ export const createFieldStyles = (t: Theme) =>
 export type ComboboxFieldProps = { disabled?: boolean; 'aria-invalid'?: boolean };
 
 // Shared by the inline input and the chips input: typing and tapping open the list.
-export function useComboboxInputProps({ disabled, ...props }: TextInputProps & ComboboxFieldProps & { ref?: Ref<TextInput> }) {
+export function useComboboxInputProps({ disabled, ...props }: TextInputProps & ComboboxFieldProps & { ref?: Ref<ComponentRef<typeof TextInput>> }) {
   const { colors } = useTheme();
   const combobox = useCombobox();
   const off = disabled || combobox.disabled;
@@ -61,6 +61,6 @@ export function useComboboxInputProps({ disabled, ...props }: TextInputProps & C
         onSubmitEditing?.(e);
       },
       ...rest,
-    } as TextInputProps & { ref: Ref<TextInput> },
+    } as TextInputProps & { ref: Ref<ComponentRef<typeof TextInput>> },
   };
 }

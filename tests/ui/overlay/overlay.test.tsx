@@ -1,4 +1,4 @@
-import { createRef, useState } from 'react';
+import { createRef, useState, type ComponentRef } from 'react';
 import { AccessibilityInfo, StyleSheet, Text, type View } from 'react-native';
 import { act, fireEvent, isHiddenFromAccessibility, render, screen } from '@testing-library/react-native';
 import { Overlay, type OverlayProps } from '@/registry/marcn/ui/overlay';
@@ -136,7 +136,7 @@ test('modal=false does not hide the app', () => {
 test('moves accessibility focus in on open and back to the trigger after close', () => {
   jest.useFakeTimers();
   const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
-  const triggerRef = createRef<View>();
+  const triggerRef = createRef<ComponentRef<typeof View>>();
   render(
     <PortalHost>
       <OverlayRoot>

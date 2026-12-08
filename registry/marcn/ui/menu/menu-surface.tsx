@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useRef, type Ref } from 'react';
+import { createContext, useCallback, useContext, useRef, type Ref, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View, type LayoutChangeEvent, type ViewProps } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useOverlay } from '@/registry/marcn/ui/overlay/overlay-root';
@@ -28,7 +28,7 @@ const createStyles = (t: Theme) => ({
   chrome: (t.spacing[1] + BORDER) * 2,
 });
 
-const ScrollContext = createContext<((node: View) => void) | null>(null);
+const ScrollContext = createContext<((node: ComponentRef<typeof View>) => void) | null>(null);
 
 // Lets a row bring itself into view in a long list; a no-op outside a MenuSurface.
 export function useScrollIntoView() {
@@ -40,7 +40,7 @@ export type MenuSurfaceProps = ViewProps &
     matchTriggerWidth?: boolean;
     anchorPoint?: AnchorPoint | null;
     render?: RenderProp<ViewProps>;
-    ref?: Ref<View>;
+    ref?: Ref<ComponentRef<typeof View>>;
   };
 
 export function MenuSurface({ matchTriggerWidth, anchorPoint, style, render, onLayout, children, ref, ...rest }: MenuSurfaceProps) {
@@ -48,10 +48,10 @@ export function MenuSurface({ matchTriggerWidth, anchorPoint, style, render, onL
   const s = useStyles(createStyles);
   const { open, triggerRef } = useOverlay();
   const pos = useAnchoredPosition(open, triggerRef, { ...anchored, point: anchorPoint });
-  const scrollRef = useRef<ScrollView>(null);
-  const contentRef = useRef<View>(null);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const contentRef = useRef<ComponentRef<typeof View>>(null);
 
-  const scrollIntoView = useCallback((node: View) => {
+  const scrollIntoView = useCallback((node: ComponentRef<typeof View>) => {
     const content = contentRef.current;
     if (!content) return;
     node.measureLayout(content, (_x, y) => scrollRef.current?.scrollTo({ y: Math.max(0, y - 8), animated: false }), () => {});

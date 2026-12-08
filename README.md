@@ -162,3 +162,7 @@ Differences on native: toasts stack newest-in-front; tap the stack to expand it 
 ## Development
 
 Run `corepack enable` once, then `yarn install` (in the repo root and in `apps/example`). Use `yarn test`, `yarn typecheck`, `yarn registry:validate` and `yarn example:sync`.
+
+## License
+
+[MIT](./LICENSE)

@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/registry/marcn/ui/tabs';
@@ -81,7 +81,7 @@ test('trigger text color follows the selected state', () => {
 });
 
 test('trigger supports render element, function form and ref', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   const renderFn = jest.fn((props: object, _state?: unknown) => <Pressable testID="fn" {...props} />);
   render(
     <Tabs defaultValue="a">

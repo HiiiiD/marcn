@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { lightColors } from '@/registry/marcn/lib/theme';
@@ -12,7 +12,7 @@ import {
 type Measure = (cb: (x: number, y: number, w: number, h: number) => void) => void;
 
 function setup(props: SelectProps = {}, trigger: SelectTriggerProps = {}, measure?: Measure) {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(
     <PortalHost>
       <Select {...props}>
@@ -201,7 +201,7 @@ test('a long list opens with the selected option scrolled into view', () => {
   const scrollTo = jest
     .spyOn(ScrollView.prototype as unknown as { scrollTo: (o: { y: number; animated: boolean }) => void }, 'scrollTo')
     .mockImplementation(() => {});
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(
     <PortalHost>
       <Select defaultValue="n150">

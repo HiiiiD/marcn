@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useRef, type ReactNode, type Ref } from 'react';
+import { Fragment, useCallback, useRef, type ReactNode, type Ref, type ComponentRef } from 'react';
 import { ScrollView, View, type ScrollViewProps } from 'react-native';
 import { mergeRefs } from '@/registry/marcn/lib/render';
 import { useStyles } from '@/registry/marcn/lib/theme';
@@ -11,16 +11,16 @@ import type { ComboboxOption, ComboboxOptionGroup } from '@/registry/marcn/ui/co
 
 export type ComboboxListProps<T = ComboboxOption> = Omit<ScrollViewProps, 'children'> & {
   children?: (row: T, index: number) => ReactNode;
-  ref?: Ref<ScrollView>;
+  ref?: Ref<ComponentRef<typeof ScrollView>>;
 };
 
 export function ComboboxList<T = ComboboxOption>({ children, style, contentContainerStyle, ref, ...props }: ComboboxListProps<T>) {
   const s = useStyles(createListStyles);
   const { rows, filtered } = useCombobox();
-  const scrollRef = useRef<ScrollView>(null);
-  const contentRef = useRef<View>(null);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
+  const contentRef = useRef<ComponentRef<typeof View>>(null);
 
-  const scrollIntoView = useCallback((node: View) => {
+  const scrollIntoView = useCallback((node: ComponentRef<typeof View>) => {
     const content = contentRef.current;
     if (!content) return;
     node.measureLayout(content, (_x, y) => scrollRef.current?.scrollTo({ y: Math.max(0, y - 8), animated: false }), () => {});

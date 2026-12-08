@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Calendar } from '@/registry/marcn/ui/calendar';
@@ -102,7 +102,7 @@ test('outside days render by default, hidden with showOutsideDays=false', () => 
 });
 
 test('forwards ref', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(<Calendar ref={ref} />);
   expect(ref.current).toBeTruthy();
 });
