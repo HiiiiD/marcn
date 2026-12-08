@@ -13,8 +13,6 @@ export const createStyles = (t: Theme) => ({
       borderColor: t.colors.input,
       borderRadius: t.radius.md,
     },
-    focused: { borderColor: t.colors.ring },
-    invalid: { borderColor: t.colors.destructive },
     disabled: { opacity: 0.5 },
   }),
   addon: StyleSheet.create({

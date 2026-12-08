@@ -19,6 +19,7 @@ export const createStyles = (t: Theme) => {
         borderRadius: t.radius.md,
       },
       selected: { backgroundColor: t.colors.background },
+      indicator: { position: 'absolute', top: 0, left: 0, borderRadius: t.radius.md, backgroundColor: t.colors.background },
       disabled: { opacity: 0.5 },
     }),
     text: StyleSheet.create({

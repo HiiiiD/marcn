@@ -1,3 +1,4 @@
+import { SHEET } from '@/registry/marcn/lib/motion';
 import { Overlay } from '@/registry/marcn/ui/overlay';
 import { OverlayClose, OverlayRoot, OverlayTrigger } from '@/registry/marcn/ui/overlay/overlay-root';
 import { SheetSurface } from '@/registry/marcn/ui/sheet/surface';
@@ -13,7 +14,7 @@ export const SheetClose = OverlayClose;
 
 export function SheetContent({ dismissable, initialFocusRef, ...props }: SheetContentProps) {
   return (
-    <Overlay dismissable={dismissable} initialFocusRef={initialFocusRef}>
+    <Overlay dismissable={dismissable} initialFocusRef={initialFocusRef} motion={SHEET}>
       <SheetSurface {...props} />
     </Overlay>
   );

@@ -1,5 +1,7 @@
-import { useState, type Ref, type ComponentRef } from 'react';
+import { useEffect, type Ref, type ComponentRef } from 'react';
 import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
+import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { MOVE, timing } from '@/registry/marcn/lib/motion';
 import { useFontStyle, useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
 
 export type InputProps = TextInputProps & {
@@ -8,43 +10,53 @@ export type InputProps = TextInputProps & {
   ref?: Ref<ComponentRef<typeof TextInput>>;
 };
 
+const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
+
 const createStyles = (t: Theme) =>
   StyleSheet.create({
     input: {
       height: 36,
       borderWidth: 1,
-      borderColor: t.colors.input,
       borderRadius: t.radius.md,
       paddingHorizontal: t.spacing[3],
       paddingVertical: 0,
       fontSize: t.fontSize.base,
       color: t.colors.foreground,
     },
-    focused: { borderColor: t.colors.ring },
-    invalid: { borderColor: t.colors.destructive },
     disabled: { opacity: 0.5 },
   });
 
 export function Input({ style, disabled, onFocus, onBlur, editable, 'aria-invalid': ariaInvalid, ...props }: InputProps) {
   const s = useStyles(createStyles);
   const { colors } = useTheme();
-  const [focused, setFocused] = useState(false);
   const invalid = ariaInvalid === true;
-  const resolved = useFontStyle([s.input, focused && s.focused, invalid && s.invalid, disabled && s.disabled, style]);
+  const focus = useSharedValue(0);
+  const error = useSharedValue(invalid ? 1 : 0);
+  useEffect(() => {
+    error.value = withTiming(invalid ? 1 : 0, timing(MOVE));
+  }, [invalid, error]);
+  const border = useAnimatedStyle(() => ({
+    borderColor: interpolateColor(
+      error.value,
+      [0, 1],
+      [interpolateColor(focus.value, [0, 1], [colors.input, colors.ring]), colors.destructive],
+    ),
+  }));
+  const resolved = useFontStyle([s.input, disabled && s.disabled, style]);
   return (
-    <TextInput
+    <AnimatedTextInput
       placeholderTextColor={colors.mutedForeground}
       editable={disabled ? false : editable}
       accessibilityState={{ disabled: !!disabled }}
       onFocus={(e) => {
-        setFocused(true);
+        focus.value = withTiming(1, timing(MOVE));
         onFocus?.(e);
       }}
       onBlur={(e) => {
-        setFocused(false);
+        focus.value = withTiming(0, timing(MOVE));
         onBlur?.(e);
       }}
-      style={resolved}
+      style={[border, resolved]}
       {...props}
     />
   );

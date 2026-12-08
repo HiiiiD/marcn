@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type RefObject, type ComponentRef } f
 import { useWindowDimensions, type LayoutChangeEvent, type StyleProp, type View, type ViewStyle } from 'react-native';
 import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scaleAt, slideAt } from '@/registry/marcn/lib/motion';
 import { computePosition, type Align, type Rect, type Side, type Size } from '@/registry/marcn/lib/popover-position';
 import { useKeyboardInset } from '@/registry/marcn/lib/use-keyboard-inset';
 import { useProgress } from '@/registry/marcn/lib/use-presence';
@@ -102,7 +103,14 @@ export function useAnchoredPosition(open: boolean, triggerRef: RefObject<Compone
     placed.value = isPlaced ? 1 : 0;
   }, [placed, isPlaced]);
   // Gated in the worklet: the UI thread would otherwise override a static opacity.
-  const fade = useAnimatedStyle(() => ({ opacity: placed.value ? progress.value : 0 }));
+  const placedSide = position?.side ?? fitSide;
+  const fade = useAnimatedStyle(() => {
+    const slide = slideAt(placedSide, progress.value);
+    return {
+      opacity: placed.value ? progress.value : 0,
+      transform: [{ translateX: slide.x }, { translateY: slide.y }, { scale: scaleAt(progress.value) }],
+    };
+  });
 
   return {
     anchor,

@@ -93,3 +93,16 @@ describe('fit', () => {
     expect(latest.maxHeight).toBe(H - 100 - 4 - 8);
   });
 });
+
+test('starts 95% scaled and 8pt off toward the trigger, so it zooms and slides in from there', () => {
+  render(<Harness measure={(cb) => cb(100, 100, 100, 40)} />);
+  layout(80, 50);
+  expect(place().transform).toEqual([{ translateX: 0 }, { translateY: -8 }, { scale: 0.95 }]);
+});
+
+test('slides from the top edge when it flips above the trigger', () => {
+  const { height } = Dimensions.get('window');
+  render(<Harness measure={(cb) => cb(100, height - 45, 100, 40)} options={{ side: 'bottom' }} />);
+  layout(80, 50);
+  expect((place().transform as { translateY: number }[])[1].translateY).toBe(8);
+});
