@@ -44,7 +44,7 @@ Components install with a shared `theme.ts` in your `lib` alias. Edit its tokens
 
 ## Components
 
-`icon`, `text`, `button`, `badge`, `card`, `input`, `textarea`, `label`, `alert`, `skeleton`, `separator`, `spinner`, `empty`, `item`, `avatar`, `switch`, `checkbox`, `radio-group`, `progress`, `collapsible`, `accordion`, `tabs`, `toggle`, `toggle-group`, `slider`, `dialog`, `popover`, `sheet`, `drawer`, `alert-dialog`, `tooltip`, `dropdown-menu`, `context-menu`, `select`, `combobox`, `command`, `calendar`, `date-picker`, `input-otp`, `field`, `form-hook-form`, `form-tanstack`, `sonner`, `breadcrumb`, `pagination`, `table`, `data-table`, `button-group`, `input-group`, `scroll-area`, `carousel`, `chart`, `aspect-ratio`, plus the `theme`, `render`, `font-scale`, `scale`, `use-controllable-state`, `search-filter`, `popover-position`, `back-stack`, `use-presence`, `use-keyboard-inset` and `use-anchored-position` lib items. `portal`, `overlay` and `menu` (shared infrastructure with JSX) are `ui` items.
+`icon`, `text`, `button`, `badge`, `card`, `input`, `textarea`, `label`, `alert`, `skeleton`, `separator`, `spinner`, `empty`, `item`, `avatar`, `switch`, `checkbox`, `radio-group`, `progress`, `collapsible`, `accordion`, `tabs`, `toggle`, `toggle-group`, `slider`, `dialog`, `popover`, `sheet`, `drawer`, `alert-dialog`, `tooltip`, `dropdown-menu`, `context-menu`, `select`, `combobox`, `command`, `calendar`, `date-picker`, `input-otp`, `field`, `form-hook-form`, `form-tanstack`, `sonner`, `breadcrumb`, `pagination`, `table`, `data-table`, `button-group`, `input-group`, `scroll-area`, `carousel`, `chart`, `aspect-ratio`, plus the `theme`, `render`, `scale`, `use-controllable-state`, `search-filter`, `popover-position`, `back-stack`, `use-presence`, `use-keyboard-inset` and `use-anchored-position` lib items. `portal`, `overlay`, `menu` and `font-scale` (shared infrastructure with JSX) are `ui` items.
 
 Components are designed to be edited in place: once added, the code is yours.
 
@@ -138,11 +138,11 @@ const families = { '400': 'Inter_400Regular', '500': 'Inter_500Medium', '600': '
 
 setFontResolver(({ fontWeight, fontStyle, ...style }) => ({
   ...style,
-  fontFamily: families[fontWeight ?? '400'] ?? families['400'],
+  fontFamily: style.fontFamily ?? families[fontWeight ?? '400'] ?? families['400'],
 }));
 ```
 
-The resolver may return italic families too (it receives `fontStyle`). It replaces the whole style, so keep any `fontFamily` you want to preserve (the `code` variant sets a monospace one).
+Keeping an existing `fontFamily` leaves the `code` variant monospace. The resolver also receives `fontStyle`, so it can pick italic files.
 
 Android can keep stale text measurements when the user changes the system font size while the app runs. Wrap your app in the optional `FontScaleProvider` (`font-scale` item) and every `Text` remounts when `PixelRatio.getFontScale()` changes (checked on `Dimensions` changes and when the app becomes active). Without the provider nothing changes.
 
