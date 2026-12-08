@@ -15,7 +15,7 @@ const CONCURRENCY = 4;
 const TIMEOUT_MS = 120_000;
 const POLL_MS = 3_000;
 const STABLE_POLLS = 3;
-const ERROR = /Evaluating |Unexpected token|is not (a function|defined)|Cannot (read|find)|Unable to resolve|undefined is not/;
+const ERROR = /Evaluating |TypeError|ReferenceError|SyntaxError|Invariant Violation|Unexpected token|is not (a function|defined)|Cannot (read|find)|Unable to resolve|undefined is not/;
 
 const index = JSON.parse(fs.readFileSync(path.join(docs, 'src/generated/registry.json'), 'utf8'));
 const wanted = only ? new Set(only.split(',')) : null;
