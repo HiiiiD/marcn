@@ -1,0 +1,40 @@
+name: snack-previews
+on:
+  pull_request:
+    paths: ['registry/**', 'registry.json', 'apps/docs/**']
+  workflow_dispatch:
+
+jobs:
+  previews:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: yarn }
+      - run: yarn install --immutable
+      - run: yarn registry:build
+      - run: yarn install --immutable
+        working-directory: apps/docs
+      - run: yarn build
+        working-directory: apps/docs
+        env:
+          DOCS_BASE_PATH: /marcn
+      - run: yarn playwright install --with-deps chromium
+        working-directory: apps/docs
+      - name: Serve docs
+        working-directory: apps/docs
+        run: |
+          yarn vite preview --base /marcn/ --port 4199 --strictPort > preview.log 2>&1 &
+          npx --yes wait-on@8 -t 60000 http://localhost:4199/marcn/
+      - run: yarn check:snacks http://localhost:4199/marcn
+        working-directory: apps/docs
+        env:
+          SNACK_SCREENSHOTS: ${{ runner.temp }}/snack-shots
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snack-screenshots
+          path: ${{ runner.temp }}/snack-shots
+          if-no-files-found: ignore
