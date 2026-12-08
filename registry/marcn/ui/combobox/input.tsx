@@ -1,6 +1,6 @@
 import { useContext, useState, type Ref, type ComponentRef } from 'react';
 import { TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
-import { useStyles } from '@/registry/marcn/lib/theme';
+import { useFontStyle, useStyles } from '@/registry/marcn/lib/theme';
 import { ComboboxClear } from '@/registry/marcn/ui/combobox/clear';
 import { FieldContext, PopupContext, useCombobox } from '@/registry/marcn/ui/combobox/context';
 import { createFieldStyles, useComboboxInputProps, type ComboboxFieldProps } from '@/registry/marcn/ui/combobox/input-props';
@@ -22,6 +22,7 @@ export function ComboboxInput({
   const inPopup = useContext(PopupContext);
   const [focused, setFocused] = useState(false);
   const { off, props } = useComboboxInputProps({ ...rest, disabled, ref, onFocus: (e) => { setFocused(true); rest.onFocus?.(e); } });
+  const resolved = useFontStyle([s.input, style]);
   const hasContent = combobox.selected.length > 0 || combobox.inputValue !== '';
   return (
     <View
@@ -37,7 +38,7 @@ export function ComboboxInput({
           setFocused(false);
           onBlur?.(e);
         }}
-        style={[s.input, style]}
+        style={resolved}
       />
       <FieldContext.Provider value>
         {showClear && hasContent ? <ComboboxClear disabled={off} /> : null}

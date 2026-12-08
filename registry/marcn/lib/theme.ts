@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useColorScheme } from 'react-native';
+import { StyleSheet, useColorScheme, type StyleProp, type TextStyle } from 'react-native';
 
 export type Colors = Record<
   | 'background' | 'foreground' | 'card' | 'cardForeground' | 'popover' | 'popoverForeground'
@@ -74,10 +74,18 @@ export type Theme = {
   spacing: typeof spacing;
   fontSize: typeof fontSize;
   fontWeight: typeof fontWeight;
+  /** Opt-in: maps a flattened text style to one using your font files (swap `fontWeight` for the matching `fontFamily`). Set it with `setFontResolver`. */
+  resolveFont?: (style: TextStyle) => TextStyle;
 };
 
-const lightTheme: Theme = { colors: lightColors, radius, spacing, fontSize, fontWeight };
-const darkTheme: Theme = { colors: darkColors, radius, spacing, fontSize, fontWeight };
+let lightTheme: Theme = { colors: lightColors, radius, spacing, fontSize, fontWeight };
+let darkTheme: Theme = { colors: darkColors, radius, spacing, fontSize, fontWeight };
+
+/** Opt-in: registers a resolver for custom fonts that ship one file per weight. Call once before the first render; pass `undefined` to remove it. */
+export function setFontResolver(resolveFont: Theme['resolveFont']) {
+  lightTheme = { ...lightTheme, resolveFont };
+  darkTheme = { ...darkTheme, resolveFont };
+}
 
 export function useTheme(): Theme {
   return useColorScheme() === 'dark' ? darkTheme : lightTheme;
@@ -87,4 +95,10 @@ export function useTheme(): Theme {
 export function useStyles<T>(create: (theme: Theme) => T): T {
   const theme = useTheme();
   return useMemo(() => create(theme), [create, theme]);
+}
+
+// Without a resolver the style is returned as is, so nothing is flattened or allocated.
+export function useFontStyle(style: StyleProp<TextStyle>): StyleProp<TextStyle> {
+  const { resolveFont } = useTheme();
+  return resolveFont ? resolveFont(StyleSheet.flatten(style) ?? {}) : style;
 }

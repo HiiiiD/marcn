@@ -1,6 +1,6 @@
 import { useState, type Ref, type ComponentRef } from 'react';
 import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
-import { useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
+import { useFontStyle, useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
 
 export type InputProps = TextInputProps & {
   disabled?: boolean;
@@ -30,6 +30,7 @@ export function Input({ style, disabled, onFocus, onBlur, editable, 'aria-invali
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
   const invalid = ariaInvalid === true;
+  const resolved = useFontStyle([s.input, focused && s.focused, invalid && s.invalid, disabled && s.disabled, style]);
   return (
     <TextInput
       placeholderTextColor={colors.mutedForeground}
@@ -43,7 +44,7 @@ export function Input({ style, disabled, onFocus, onBlur, editable, 'aria-invali
         setFocused(false);
         onBlur?.(e);
       }}
-      style={[s.input, focused && s.focused, invalid && s.invalid, disabled && s.disabled, style]}
+      style={resolved}
       {...props}
     />
   );
