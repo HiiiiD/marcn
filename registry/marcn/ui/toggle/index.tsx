@@ -40,6 +40,8 @@ export function Toggle({
   const rest: ViewStyle = StyleSheet.flatten(s.variant[variant]);
   const restColor = String(rest.backgroundColor ?? 'transparent');
   const touchColor = String(s.base.touch.backgroundColor);
+  // Computed outside the worklet: plain helpers can't be called on the UI runtime.
+  const fromColor = restColor === 'transparent' ? faded(touchColor) : restColor;
   const onColor = String(s.base.on.backgroundColor);
 
   useEffect(() => {
@@ -47,7 +49,7 @@ export function Toggle({
   }, [on, onValue, render]);
 
   const eased = useAnimatedStyle(() => {
-    const off = interpolateColor(touchValue.value, [0, 1], [restColor === 'transparent' ? faded(touchColor) : restColor, touchColor]);
+    const off = interpolateColor(touchValue.value, [0, 1], [fromColor, touchColor]);
     return { backgroundColor: interpolateColor(onValue.value, [0, 1], [off, onColor]) };
   });
   const layers = (isTouch: boolean) => [
