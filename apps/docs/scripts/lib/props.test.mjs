@@ -1,4 +1,3 @@
-import type { ComponentRef } from 'react';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
