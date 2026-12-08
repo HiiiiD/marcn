@@ -25,9 +25,11 @@ export function Button({ variant = 'default', size = 'default', style, disabled,
   const pressedStyle: ViewStyle = StyleSheet.flatten(s.pressed[variant]);
   const restColor = String(rest.backgroundColor ?? 'transparent');
   const pressedColor = String(pressedStyle.backgroundColor ?? restColor);
+  // Computed outside the worklet: plain helpers can't be called on the UI runtime.
+  const fromColor = restColor === 'transparent' ? faded(pressedColor) : restColor;
   const pressedOpacity = Number(pressedStyle.opacity ?? 1);
   const eased = useAnimatedStyle(() => ({
-    backgroundColor: interpolateColor(down.value, [0, 1], [restColor === 'transparent' ? faded(pressedColor) : restColor, pressedColor]),
+    backgroundColor: interpolateColor(down.value, [0, 1], [fromColor, pressedColor]),
     opacity: interpolate(down.value, [0, 1], [1, pressedOpacity]),
   }));
   const layers = (isPressed: boolean) => [
