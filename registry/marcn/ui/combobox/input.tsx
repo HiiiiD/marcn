@@ -1,6 +1,6 @@
 import { useContext, useState, type Ref, type ComponentRef } from 'react';
 import { TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
-import { useFontStyle, useStyles } from '@/registry/marcn/lib/theme';
+import { CONTROL_MAX_FONT_SCALE, useFontStyle, useStyles } from '@/registry/marcn/lib/theme';
 import { ComboboxClear } from '@/registry/marcn/ui/combobox/clear';
 import { FieldContext, PopupContext, useCombobox } from '@/registry/marcn/ui/combobox/context';
 import { createFieldStyles, useComboboxInputProps, type ComboboxFieldProps } from '@/registry/marcn/ui/combobox/input-props';
@@ -33,6 +33,7 @@ export function ComboboxInput({
     >
       <TextInput
         autoFocus={inPopup}
+        maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
         {...props}
         onBlur={(e) => {
           setFocused(false);

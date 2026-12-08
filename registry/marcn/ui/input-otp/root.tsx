@@ -1,7 +1,7 @@
 import { useReducer, useState } from 'react';
 import { TextInput, View, type ViewProps } from 'react-native';
 import { renderElement } from '@/registry/marcn/lib/render';
-import { useStyles } from '@/registry/marcn/lib/theme';
+import { CONTROL_MAX_FONT_SCALE, useStyles } from '@/registry/marcn/lib/theme';
 import { useControllableState } from '@/registry/marcn/lib/use-controllable-state';
 import { OtpContext } from '@/registry/marcn/ui/input-otp/context';
 import { DIGIT, sanitizeOtp } from '@/registry/marcn/ui/input-otp/state';
@@ -65,6 +65,7 @@ export function InputOTP({
           autoCorrect={false}
           autoCapitalize="none"
           caretHidden
+          maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
           selectionColor="transparent"
           selection={{ start: value.length, end: value.length }}
           accessibilityLabel={accessibilityLabel}

@@ -4,6 +4,7 @@ import { ChevronDown } from 'lucide-react-native';
 import { mergeRefs } from '@/registry/marcn/lib/render';
 import { useStyles, useTheme } from '@/registry/marcn/lib/theme';
 import { Icon } from '@/registry/marcn/ui/icon';
+import { ControlTextContext } from '@/registry/marcn/ui/text';
 import { FieldContext, useCombobox } from '@/registry/marcn/ui/combobox/context';
 import { createFieldStyles } from '@/registry/marcn/ui/combobox/input-props';
 
@@ -68,7 +69,7 @@ export function ComboboxTrigger({ disabled, onPress, style, children, ref, ...pr
         toggle();
       }}
     >
-      {children}
+      <ControlTextContext.Provider value>{children}</ControlTextContext.Provider>
       {chevron}
     </Pressable>
   );

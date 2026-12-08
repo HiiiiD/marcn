@@ -15,9 +15,9 @@ export const createStyles = (t: Theme) => {
       outline: { backgroundColor: 'transparent', borderWidth: 1, borderColor: t.colors.input },
     }),
     size: StyleSheet.create({
-      default: { height: 36, minWidth: 36, paddingHorizontal: t.spacing[2] },
-      sm: { height: 32, minWidth: 32, paddingHorizontal: 6 },
-      lg: { height: 40, minWidth: 40, paddingHorizontal: 10 },
+      default: { height: t.controlHeight.md, minWidth: t.controlHeight.md, paddingHorizontal: t.spacing[2] },
+      sm: { height: t.controlHeight.sm, minWidth: t.controlHeight.sm, paddingHorizontal: 6 },
+      lg: { height: t.controlHeight.lg, minWidth: t.controlHeight.lg, paddingHorizontal: 10 },
     }),
     text: StyleSheet.create({
       off: { ...text, color: t.colors.foreground },

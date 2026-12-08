@@ -2,12 +2,18 @@ import { createContext, Fragment, useContext, type Ref } from 'react';
 import { Platform, StyleSheet, Text as RNText, type TextProps as RNTextProps, type TextStyle } from 'react-native';
 import { useFontScaleKey } from '@/registry/marcn/ui/font-scale';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
-import { useFontStyle, useStyles, type Theme } from '@/registry/marcn/lib/theme';
+import { CONTROL_MAX_FONT_SCALE, useFontStyle, useStyles, type Theme } from '@/registry/marcn/lib/theme';
 
 export type TextVariant = 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'lead' | 'large' | 'small' | 'muted' | 'blockquote' | 'code';
 export type TextProps = RNTextProps & { variant?: TextVariant; render?: RenderProp<RNTextProps>; ref?: Ref<RNText> };
 
 export const TextStyleContext = createContext<TextStyle | undefined>(undefined);
+
+/**
+ * Set by fixed-height controls (Button, Toggle, Select trigger...). A `Text` inside defaults to
+ * `maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}`, `numberOfLines={1}` and a tail ellipsis; props on the `Text` win.
+ */
+export const ControlTextContext = createContext(false);
 
 const createStyles = (t: Theme) =>
   StyleSheet.create({
@@ -35,8 +41,13 @@ const createStyles = (t: Theme) =>
 export function Text({ variant, style, render, ...props }: TextProps) {
   const s = useStyles(createStyles);
   const inherited = useContext(TextStyleContext);
+  const capped = useContext(ControlTextContext);
   const fontScaleKey = useFontScaleKey();
   const resolved = useFontStyle([s.base, inherited, variant && s[variant], style]);
-  const element = renderElement(RNText, render, { style: resolved, ...props } as RNTextProps);
+  const element = renderElement(RNText, render, {
+    style: resolved,
+    ...(capped && { maxFontSizeMultiplier: CONTROL_MAX_FONT_SCALE, numberOfLines: 1, ellipsizeMode: 'tail' }),
+    ...props,
+  } as RNTextProps);
   return fontScaleKey === undefined ? element : <Fragment key={fontScaleKey}>{element}</Fragment>;
 }

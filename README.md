@@ -152,6 +152,14 @@ Keeping an existing `fontFamily` leaves the `code` variant monospace. The resolv
 
 Android can keep stale text measurements when the user changes the system font size while the app runs. Wrap your app in the optional `FontScaleProvider` (`font-scale` item) and every `Text` remounts when `PixelRatio.getFontScale()` changes (checked on `Dimensions` changes and when the app becomes active). Without the provider nothing changes.
 
+### Large text sizes
+
+Controls with a fixed height (`Button`, `Toggle`, `ToggleGroupItem`, `SelectTrigger`, `ButtonGroupText`, inline `InputGroupAddon`, combobox trigger and chips, `InputOTPSlot`) would clip their label when the system text size is large (iOS Dynamic Type, Android font scale 1.3 and up). So any `Text` inside them gets `maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}` (1.5, exported from `theme.ts`), `numberOfLines={1}` and a tail ellipsis. Single-line `Input`, `ComboboxInput`, the chips input and the OTP input get the same multiplier; `Textarea` and other multiline inputs do not. `variant="link"` and `size="inline"` buttons sit in running text and keep scaling fully, as does any `Text` outside a control.
+
+The cap is set through `ControlTextContext` (in `text.tsx`), which a control provides and `Text` reads. Change the number in `theme.ts` to cap more or less, or pass `maxFontSizeMultiplier` / `numberOfLines` on one `Text` to override it there (props on the `Text` win). To make your own fixed-height control behave the same, wrap its content in `<ControlTextContext.Provider value>`.
+
+Fixed heights come from one scale, `controlHeight` in `theme.ts` (`xs` 24, `chip` 26, `sm` 32, `md` 36, `lg` 40, then 44 to 56). `Button`, `Toggle`, `Input`, `Select`, `InputGroup` and `ButtonGroup` read it, so controls side by side use the same step and always match.
+
 `scale` is optional and not used by any component. It exports `scale`, `moderateScale` and `font`, which size values relative to a design frame width (`GUIDELINE_WIDTH`, 390 by default; `MAX_SCALE_WIDTH` keeps tablets phone-sized). To opt in, wrap your theme tokens, for example `fontSize: { base: font(16) }`. It is separate from the OS font scale (`allowFontScaling`). The `font` +-0.5 platform nudge is tuned per font family.
 
 ## Spinner, Empty, Item

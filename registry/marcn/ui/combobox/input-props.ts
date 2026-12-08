@@ -9,7 +9,7 @@ export const createFieldStyles = (t: Theme) =>
     field: {
       flexDirection: 'row',
       alignItems: 'center',
-      minHeight: 36,
+      minHeight: t.controlHeight.md,
       borderRadius: t.radius.md,
       borderWidth: 1,
       borderColor: t.colors.input,
@@ -17,7 +17,7 @@ export const createFieldStyles = (t: Theme) =>
     focused: { borderColor: t.colors.ring },
     invalid: { borderColor: t.colors.destructive },
     disabled: { opacity: 0.5 },
-    input: { flex: 1, height: 36, paddingVertical: 0, paddingHorizontal: t.spacing[3], fontSize: t.fontSize.base, color: t.colors.foreground },
+    input: { flex: 1, height: t.controlHeight.md, paddingVertical: 0, paddingHorizontal: t.spacing[3], fontSize: t.fontSize.base, color: t.colors.foreground },
     button: { width: 28, height: 28, marginRight: t.spacing[1], borderRadius: t.radius.sm, alignItems: 'center', justifyContent: 'center' },
     pressed: { backgroundColor: t.colors.accent },
     inPopup: { margin: t.spacing[1] },

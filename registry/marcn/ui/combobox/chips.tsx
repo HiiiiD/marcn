@@ -2,9 +2,9 @@ import type { ReactNode, Ref, ComponentRef } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type PressableProps, type StyleProp, type TextInputProps, type ViewProps, type ViewStyle } from 'react-native';
 import { X } from 'lucide-react-native';
 import { mergeRefs } from '@/registry/marcn/lib/render';
-import { useFontStyle, useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
+import { CONTROL_MAX_FONT_SCALE, useFontStyle, useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
 import { Icon } from '@/registry/marcn/ui/icon';
-import { Text, TextStyleContext, type TextProps } from '@/registry/marcn/ui/text';
+import { ControlTextContext, Text, TextStyleContext, type TextProps } from '@/registry/marcn/ui/text';
 import { useCombobox } from '@/registry/marcn/ui/combobox/context';
 import { createFieldStyles, useComboboxInputProps, type ComboboxFieldProps } from '@/registry/marcn/ui/combobox/input-props';
 import type { ComboboxOption } from '@/registry/marcn/ui/combobox/types';
@@ -16,7 +16,7 @@ const createChipsStyles = (t: Theme) => ({
       flexDirection: 'row',
       alignItems: 'center',
       gap: t.spacing[1],
-      height: 26,
+      height: t.controlHeight.chip,
       paddingLeft: t.spacing[2],
       paddingRight: 2,
       borderRadius: t.radius.sm,
@@ -24,7 +24,7 @@ const createChipsStyles = (t: Theme) => ({
     },
     chipOnly: { paddingRight: t.spacing[2] },
     remove: { width: 20, height: 20, borderRadius: t.radius.sm, alignItems: 'center', justifyContent: 'center' },
-    input: { flexGrow: 1, flexBasis: 72, minWidth: 72, height: 26, paddingVertical: 0, paddingHorizontal: t.spacing[1], fontSize: t.fontSize.base },
+    input: { flexGrow: 1, flexBasis: 72, minWidth: 72, height: t.controlHeight.chip, paddingVertical: 0, paddingHorizontal: t.spacing[1], fontSize: t.fontSize.base },
     value: { flexShrink: 1, fontSize: t.fontSize.sm },
     placeholder: { color: t.colors.mutedForeground },
   }),
@@ -68,20 +68,22 @@ export function ComboboxChip({ value, showRemove = true, style, children, ...pro
   const removable = showRemove && !combobox.disabled;
   return (
     <TextStyleContext.Provider value={styles.chipText}>
-      <View style={[s.chip, !removable && s.chipOnly, style]} {...props}>
-        {typeof children === 'string' || typeof children === 'number' || children === undefined ? <Text>{children ?? combobox.labelOf(value)}</Text> : children}
-        {removable ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Remove ${combobox.labelOf(value)}`}
-            hitSlop={6}
-            style={s.remove}
-            onPress={() => combobox.remove(value)}
-          >
-            <Icon icon={X} size={12} color={colors.mutedForeground} />
-          </Pressable>
-        ) : null}
-      </View>
+      <ControlTextContext.Provider value>
+        <View style={[s.chip, !removable && s.chipOnly, style]} {...props}>
+          {typeof children === 'string' || typeof children === 'number' || children === undefined ? <Text>{children ?? combobox.labelOf(value)}</Text> : children}
+          {removable ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Remove ${combobox.labelOf(value)}`}
+              hitSlop={6}
+              style={s.remove}
+              onPress={() => combobox.remove(value)}
+            >
+              <Icon icon={X} size={12} color={colors.mutedForeground} />
+            </Pressable>
+          ) : null}
+        </View>
+      </ControlTextContext.Provider>
     </TextStyleContext.Provider>
   );
 }
@@ -96,6 +98,7 @@ export function ComboboxChipsInput({ style, onKeyPress, ...rest }: ComboboxChips
   const resolved = useFontStyle([f.input, s.input, style]);
   return (
     <TextInput
+      maxFontSizeMultiplier={CONTROL_MAX_FONT_SCALE}
       {...props}
       onKeyPress={(e) => {
         if (e.nativeEvent.key === 'Backspace' && combobox.inputValue === '') combobox.removeLast();

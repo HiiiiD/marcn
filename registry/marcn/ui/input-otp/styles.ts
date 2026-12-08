@@ -7,8 +7,8 @@ export const createStyles = (t: Theme) =>
     input: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, color: 'transparent', backgroundColor: 'transparent', opacity: 0.011 },
     group: { flexDirection: 'row', alignItems: 'center', gap: t.spacing[2] },
     slot: {
-      width: 40,
-      height: 40,
+      width: t.controlHeight.lg,
+      height: t.controlHeight.lg,
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 1,

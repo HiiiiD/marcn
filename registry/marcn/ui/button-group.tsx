@@ -3,7 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
 import { useStyles, type Theme } from '@/registry/marcn/lib/theme';
 import { Separator, type SeparatorProps } from '@/registry/marcn/ui/separator';
-import { Text, TextStyleContext } from '@/registry/marcn/ui/text';
+import { Text, ControlTextContext, TextStyleContext } from '@/registry/marcn/ui/text';
 
 type Orientation = 'horizontal' | 'vertical';
 type Position = 'first' | 'middle' | 'last';
@@ -39,7 +39,7 @@ const createStyles = (t: Theme) => {
         flexDirection: 'row',
         alignItems: 'center',
         gap: t.spacing[2],
-        height: 36,
+        height: t.controlHeight.md,
         paddingHorizontal: t.spacing[4],
         borderWidth: 1,
         borderColor: t.colors.border,
@@ -79,7 +79,9 @@ export function ButtonGroupText({ style, render, children, ...props }: ButtonGro
   const content = typeof children === 'string' || typeof children === 'number' ? <Text>{children}</Text> : children;
   return (
     <TextStyleContext.Provider value={s.text.label}>
-      {renderElement(View, render, { style: [s.text.box, style], ...props, children: content } as ViewProps)}
+      <ControlTextContext.Provider value>
+        {renderElement(View, render, { style: [s.text.box, style], ...props, children: content } as ViewProps)}
+      </ControlTextContext.Provider>
     </TextStyleContext.Provider>
   );
 }

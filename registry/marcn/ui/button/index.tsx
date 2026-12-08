@@ -4,7 +4,7 @@ import Animated, { interpolate, interpolateColor, useAnimatedStyle, useSharedVal
 import { MOVE, timing } from '@/registry/marcn/lib/motion';
 import { renderElement } from '@/registry/marcn/lib/render';
 import { useStyles } from '@/registry/marcn/lib/theme';
-import { Text, TextStyleContext } from '@/registry/marcn/ui/text';
+import { ControlTextContext, Text, TextStyleContext } from '@/registry/marcn/ui/text';
 import { createStyles } from '@/registry/marcn/ui/button/styles';
 import type { ButtonProps } from '@/registry/marcn/ui/button/types';
 
@@ -19,6 +19,8 @@ export function Button({ variant = 'default', size = 'default', style, disabled,
   const s = useStyles(createStyles);
   const [pressed, setPressed] = useState(false);
   const down = useSharedValue(0);
+  // Link and inline buttons sit in running text, so they keep scaling with it.
+  const capped = variant !== 'link' && size !== 'inline';
   const role = variant === 'link' ? 'link' : 'button';
   const content = typeof children === 'string' || typeof children === 'number' ? <Text>{children}</Text> : children;
   const rest: ViewStyle = StyleSheet.flatten(s.variant[variant]);
@@ -47,23 +49,25 @@ export function Button({ variant = 'default', size = 'default', style, disabled,
     };
     return (
       <TextStyleContext.Provider value={s.text[variant]}>
-        <AnimatedPressable
-          accessibilityRole={role}
-          accessibilityState={{ disabled: !!disabled }}
-          disabled={disabled}
-          style={[s.base.root, s.variant[variant], s.size[size], eased, disabled && s.base.disabled, style]}
-          {...props}
-          onPressIn={(e) => {
-            ease(1);
-            onPressIn?.(e);
-          }}
-          onPressOut={(e) => {
-            ease(0);
-            onPressOut?.(e);
-          }}
-        >
-          {content}
-        </AnimatedPressable>
+        <ControlTextContext.Provider value={capped}>
+          <AnimatedPressable
+            accessibilityRole={role}
+            accessibilityState={{ disabled: !!disabled }}
+            disabled={disabled}
+            style={[s.base.root, s.variant[variant], s.size[size], eased, disabled && s.base.disabled, style]}
+            {...props}
+            onPressIn={(e) => {
+              ease(1);
+              onPressIn?.(e);
+            }}
+            onPressOut={(e) => {
+              ease(0);
+              onPressOut?.(e);
+            }}
+          >
+            {content}
+          </AnimatedPressable>
+        </ControlTextContext.Provider>
       </TextStyleContext.Provider>
     );
   }
@@ -71,28 +75,30 @@ export function Button({ variant = 'default', size = 'default', style, disabled,
   // A rendered Link/Animated.View may not accept Pressable's function style, so pressed is tracked here.
   return (
     <TextStyleContext.Provider value={s.text[variant]}>
-      {renderElement(
-        Pressable,
-        render,
-        {
-          accessibilityRole: role,
-          accessibilityState: { disabled: !!disabled },
-          disabled,
-          style: layers(pressed),
-          ...props,
-          onPressIn: (e) => {
-            setPressed(true);
-            onPressIn?.(e);
-          },
-          onPressOut: (e) => {
-            setPressed(false);
-            onPressOut?.(e);
-          },
-          children: content,
-        } as PressableProps,
-        { pressed, disabled: !!disabled },
-        ['onPressIn', 'onPressOut'],
-      )}
+      <ControlTextContext.Provider value={capped}>
+        {renderElement(
+          Pressable,
+          render,
+          {
+            accessibilityRole: role,
+            accessibilityState: { disabled: !!disabled },
+            disabled,
+            style: layers(pressed),
+            ...props,
+            onPressIn: (e) => {
+              setPressed(true);
+              onPressIn?.(e);
+            },
+            onPressOut: (e) => {
+              setPressed(false);
+              onPressOut?.(e);
+            },
+            children: content,
+          } as PressableProps,
+          { pressed, disabled: !!disabled },
+          ['onPressIn', 'onPressOut'],
+        )}
+      </ControlTextContext.Provider>
     </TextStyleContext.Provider>
   );
 }
