@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { MOVE, timing } from '@/registry/marcn/lib/motion';
 import { useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
 
 export type SwitchProps = Omit<PressableProps, 'style' | 'children' | 'onPress'> & {
@@ -24,7 +25,7 @@ export function Switch({ checked = false, onCheckedChange, disabled, style, ...p
   const progress = useSharedValue(checked ? 1 : 0);
 
   useEffect(() => {
-    progress.value = withTiming(checked ? 1 : 0, { duration: 150 });
+    progress.value = withTiming(checked ? 1 : 0, timing(MOVE));
   }, [checked, progress]);
 
   const track = useAnimatedStyle(() => ({

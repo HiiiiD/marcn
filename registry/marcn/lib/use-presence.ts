@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useSharedValue, withTiming } from 'react-native-reanimated';
-
-export const OVERLAY_DURATION = 200;
+import { useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import { OVERLAY, timing, type Motion } from '@/registry/marcn/lib/motion';
 
 // Timer-driven like Collapsible, so unmount stays JS-only and testable.
-export function usePresence(open: boolean, duration = OVERLAY_DURATION) {
+export function usePresence(open: boolean, motion: Motion = OVERLAY) {
+  const reduced = useReducedMotion();
+  const duration = reduced ? 0 : motion.exit.duration;
   const [mounted, setMounted] = useState(open);
   useEffect(() => {
     if (open) {
@@ -17,10 +18,11 @@ export function usePresence(open: boolean, duration = OVERLAY_DURATION) {
   return open || mounted;
 }
 
-export function useProgress(open: boolean, duration = OVERLAY_DURATION) {
+// Opens with the enter timing and closes with the exit timing.
+export function useProgress(open: boolean, motion: Motion = OVERLAY) {
   const progress = useSharedValue(0);
   useEffect(() => {
-    progress.value = withTiming(open ? 1 : 0, { duration });
-  }, [open, duration, progress]);
+    progress.value = withTiming(open ? 1 : 0, timing(open ? motion.enter : motion.exit));
+  }, [open, motion, progress]);
   return progress;
 }

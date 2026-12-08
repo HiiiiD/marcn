@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Dimensions, Keyboard, Platform, type KeyboardEvent } from 'react-native';
 import { useSharedValue, withTiming } from 'react-native-reanimated';
+import { SLIDE, timing } from '@/registry/marcn/lib/motion';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Android reports the IME height minus the system bars, but overlays fill the window edge to edge.
@@ -21,7 +22,7 @@ export function useKeyboardInset() {
     const ios = Platform.OS === 'ios';
     const update = (next: number) => {
       setHeight(next);
-      inset.value = withTiming(next, { duration: 200 });
+      inset.value = withTiming(next, timing(SLIDE));
     };
     const change = Keyboard.addListener(ios ? 'keyboardWillChangeFrame' : 'keyboardDidShow', (e: KeyboardEvent) =>
       update(

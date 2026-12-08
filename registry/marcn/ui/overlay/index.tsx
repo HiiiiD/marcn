@@ -4,6 +4,7 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useBackDismiss } from '@/registry/marcn/lib/back-stack';
 import { OverlayContext, useOverlay } from '@/registry/marcn/ui/overlay/overlay-root';
 import { Portal } from '@/registry/marcn/ui/portal';
+import { OVERLAY, type Motion } from '@/registry/marcn/lib/motion';
 import { usePresence, useProgress } from '@/registry/marcn/lib/use-presence';
 
 // Same black/50 scrim in both schemes, like shadcn.
@@ -27,13 +28,15 @@ export type OverlayProps = {
   dismissOnBackdrop?: boolean;
   onBackdropPress?: () => void;
   initialFocusRef?: RefObject<ComponentRef<typeof View> | null>;
+  /** Enter and exit timing of the scrim and of the mount. */
+  motion?: Motion;
 };
 
 export function Overlay({
-  children, modal = true, scrim = modal, dismissable = true, dismissOnBackdrop = true, onBackdropPress, initialFocusRef,
+  children, modal = true, scrim = modal, dismissable = true, dismissOnBackdrop = true, onBackdropPress, initialFocusRef, motion = OVERLAY,
 }: OverlayProps) {
   const ctx = useOverlay();
-  const present = usePresence(ctx.open);
+  const present = usePresence(ctx.open, motion);
   const wasPresent = useRef(present);
 
   // Deferred so the host has un-hidden the app before focus returns to the trigger.
@@ -60,6 +63,7 @@ export function Overlay({
           onBackdropPress={onBackdropPress}
           onClose={() => ctx.setOpen(false)}
           initialFocusRef={initialFocusRef}
+          motion={motion}
         >
           {children}
         </OverlayLayer>
@@ -76,11 +80,12 @@ type LayerProps = {
   onBackdropPress?: () => void;
   onClose: () => void;
   initialFocusRef?: RefObject<ComponentRef<typeof View> | null>;
+  motion: Motion;
   children: ReactNode;
 };
 
-function OverlayLayer({ open, scrim, dismissable, dismissOnBackdrop, onBackdropPress, onClose, initialFocusRef, children }: LayerProps) {
-  const progress = useProgress(open);
+function OverlayLayer({ open, scrim, dismissable, dismissOnBackdrop, onBackdropPress, onClose, initialFocusRef, motion, children }: LayerProps) {
+  const progress = useProgress(open, motion);
   const rootRef = useRef<ComponentRef<typeof View>>(null);
   const dismiss = useCallback(() => {
     if (dismissable) onClose();

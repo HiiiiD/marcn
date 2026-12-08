@@ -1,6 +1,7 @@
 import { useState, type ReactElement, type Ref, type ComponentRef } from 'react';
 import { ScrollView, View, type ScrollViewProps } from 'react-native';
 import { useSharedValue, withDelay, withSequence, withTiming } from 'react-native-reanimated';
+import { ENTER, EXIT, timing } from '@/registry/marcn/lib/motion';
 import { useStyles } from '@/registry/marcn/lib/theme';
 import { AreaContext, type Metrics } from '@/registry/marcn/ui/scroll-area/context';
 import { ScrollBar } from '@/registry/marcn/ui/scroll-area/scroll-bar';
@@ -38,7 +39,7 @@ export function ScrollArea({ scrollBar, style, children, onLayout, onContentSize
           onScroll={(e) => {
             const { x, y } = e.nativeEvent.contentOffset;
             setMetrics((m) => ({ ...m, offset: horizontal ? x : y }));
-            opacity.value = withSequence(withTiming(1, { duration: 100 }), withDelay(IDLE_MS, withTiming(0, { duration: 300 })));
+            opacity.value = withSequence(withTiming(1, timing(ENTER)), withDelay(IDLE_MS, withTiming(0, timing({ ...EXIT, duration: 300 }))));
             onScroll?.(e);
           }}
         >

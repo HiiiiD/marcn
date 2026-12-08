@@ -3,6 +3,7 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { X } from 'lucide-react-native';
 import { asText, useOverlay } from '@/registry/marcn/ui/overlay/overlay-root';
+import { scaleAt } from '@/registry/marcn/lib/motion';
 import { renderElement } from '@/registry/marcn/lib/render';
 import { useStyles } from '@/registry/marcn/lib/theme';
 import { useKeyboardInset } from '@/registry/marcn/lib/use-keyboard-inset';
@@ -20,7 +21,7 @@ export function DialogSurface({ showCloseButton = true, style, render, children,
   const insets = useSafeAreaInsets();
   const gap = s.center.padding as number;
   const lift = useAnimatedStyle(() => ({ paddingBottom: gap + Math.max(inset.value, insets.bottom) }));
-  const enter = useAnimatedStyle(() => ({ opacity: progress.value, transform: [{ scale: 0.95 + 0.05 * progress.value }] }));
+  const enter = useAnimatedStyle(() => ({ opacity: progress.value, transform: [{ scale: scaleAt(progress.value) }] }));
 
   return (
     <Animated.View style={[s.center, { paddingTop: gap + insets.top }, lift]}>
