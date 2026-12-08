@@ -1,4 +1,4 @@
-import { Children, useEffect } from 'react';
+import { Children, isValidElement, useEffect } from 'react';
 import { ScrollView } from 'react-native';
 import { CarouselItemContext, useCarousel } from '@/registry/marcn/ui/carousel/context';
 import type { CarouselContentProps } from '@/registry/marcn/ui/carousel/types';
@@ -48,7 +48,7 @@ export function CarouselContent({ style, contentContainerStyle, children, onLayo
       {...props}
     >
       {items.map((child, i) => (
-        <CarouselItemContext.Provider key={i} value={{ index: i, count: items.length }}>
+        <CarouselItemContext.Provider key={isValidElement(child) ? child.key : i} value={{ index: i, count: items.length }}>
           {typeof child === 'string' || typeof child === 'number' ? <Text>{child}</Text> : child}
         </CarouselItemContext.Provider>
       ))}

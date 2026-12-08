@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { createRef } from 'react';
+import { createRef, useEffect } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from 'lucide-react-native';
 import { I18nManager, ScrollView, Text as RNText } from 'react-native';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/registry/marcn/ui/carousel';
@@ -459,4 +459,29 @@ describe('RTL (Android mirrors item x and reports physical scrollX)', () => {
     const { spy } = rtlSetup({ defaultIndex: 2 });
     expect(spy).toHaveBeenLastCalledWith({ x: 16, animated: false });
   });
+});
+
+test('removing a middle keyed slide does not remount the slides after it', () => {
+  const mounts: string[] = [];
+  function Probe({ id }: { id: string }) {
+    useEffect(() => {
+      mounts.push(id);
+    }, [id]);
+    return <RNText>{id}</RNText>;
+  }
+  const tree = (ids: string[]) => (
+    <Carousel>
+      <CarouselContent>
+        {ids.map((id) => (
+          <CarouselItem key={id}>
+            <Probe id={id} />
+          </CarouselItem>
+        ))}
+      </CarouselContent>
+    </Carousel>
+  );
+  const view = render(tree(['a', 'b', 'c', 'd']));
+  expect(mounts).toEqual(['a', 'b', 'c', 'd']);
+  view.rerender(tree(['a', 'c', 'd']));
+  expect(mounts).toEqual(['a', 'b', 'c', 'd']);
 });
