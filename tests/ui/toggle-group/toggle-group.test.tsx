@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ToggleGroup, ToggleGroupItem, type ToggleGroupProps } from '@/registry/marcn/ui/toggle-group';
@@ -83,7 +83,7 @@ test('spacing > 0 separates items with a gap and keeps rounded items', () => {
 });
 
 test('root supports ref and render element', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(
     <ToggleGroup type="single" ref={ref} render={<View testID="el" />}>
       {items}

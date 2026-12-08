@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode, type ComponentRef } from 'react';
 import type { View } from 'react-native';
 import { Check } from 'lucide-react-native';
 import { MenuItemRow, useMenuClose, type MenuItemRowProps } from '@/registry/marcn/ui/menu/menu-item';
@@ -20,7 +20,7 @@ export function SelectItem({ value, label, children, ref, onLayout, accessibilit
   const select = useSelect();
   const close = useMenuClose();
   const scrollIntoView = useScrollIntoView();
-  const rowRef = useRef<View>(null);
+  const rowRef = useRef<ComponentRef<typeof View>>(null);
   const text = itemLabel({ value, label, children });
   const { registerLabels } = select;
   useLayoutEffect(() => {

@@ -1,4 +1,4 @@
-import { createContext, useContext, type RefObject } from 'react';
+import { createContext, useContext, type RefObject, type ComponentRef } from 'react';
 import type { ScrollView } from 'react-native';
 import type { CarouselAlign } from '@/registry/marcn/ui/carousel/math';
 
@@ -17,7 +17,7 @@ export type CarouselContextValue = {
   scrollTo: (index: number, animated?: boolean) => void;
   scrollPrev: () => void;
   scrollNext: () => void;
-  scrollRef: RefObject<ScrollView | null>;
+  scrollRef: RefObject<ComponentRef<typeof ScrollView> | null>;
   snapPoints: number[];
   setViewport: (size: number) => void;
   setContentSize: (size: number) => void;

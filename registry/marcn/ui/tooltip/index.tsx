@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type ComponentRef } from 'react';
 import type { View } from 'react-native';
 import { useControllableState } from '@/registry/marcn/lib/use-controllable-state';
 import { TooltipContext } from '@/registry/marcn/ui/tooltip/context';
@@ -18,7 +18,7 @@ export type TooltipProps = {
 export function Tooltip({ open: openProp, defaultOpen = false, onOpenChange, delayDuration = 300, duration = 2000, children }: TooltipProps) {
   const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange });
   const [hint, setHint] = useState<string>();
-  const triggerRef = useRef<View>(null);
+  const triggerRef = useRef<ComponentRef<typeof View>>(null);
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;

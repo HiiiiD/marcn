@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react-native';
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/registry/marcn/ui/card';
@@ -66,8 +66,8 @@ test('Card render function receives props', () => {
 });
 
 test('Card ref reaches the host, with and without render', () => {
-  const plain = createRef<View>();
-  const rendered = createRef<View>();
+  const plain = createRef<ComponentRef<typeof View>>();
+  const rendered = createRef<ComponentRef<typeof View>>();
   render(<><Card ref={plain} /><Card ref={rendered} render={<View />} /></>);
   expect(plain.current).not.toBeNull();
   expect(rendered.current).not.toBeNull();

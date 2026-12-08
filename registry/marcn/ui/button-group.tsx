@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement, type ReactElement, type Ref } from 'react';
+import { Children, cloneElement, isValidElement, type ReactElement, type Ref, type ComponentRef } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
 import { useStyles, type Theme } from '@/registry/marcn/lib/theme';
@@ -9,8 +9,8 @@ type Orientation = 'horizontal' | 'vertical';
 type Position = 'first' | 'middle' | 'last';
 type Joinable = ReactElement<{ style?: StyleProp<ViewStyle> }>;
 
-export type ButtonGroupProps = ViewProps & { orientation?: Orientation; ref?: Ref<View> };
-export type ButtonGroupTextProps = ViewProps & { render?: RenderProp<ViewProps>; ref?: Ref<View> };
+export type ButtonGroupProps = ViewProps & { orientation?: Orientation; ref?: Ref<ComponentRef<typeof View>> };
+export type ButtonGroupTextProps = ViewProps & { render?: RenderProp<ViewProps>; ref?: Ref<ComponentRef<typeof View>> };
 
 const createStyles = (t: Theme) => {
   const noEnd = { borderTopEndRadius: 0, borderBottomEndRadius: 0 } as const;

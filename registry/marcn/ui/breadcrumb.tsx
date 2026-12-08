@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type Ref } from 'react';
+import { useState, type ReactNode, type Ref, type ComponentRef } from 'react';
 import { I18nManager, Pressable, StyleSheet, View, type PressableProps, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { ChevronRight, Ellipsis } from 'lucide-react-native';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
@@ -10,7 +10,7 @@ export type BreadcrumbLinkState = { pressed: boolean };
 export type BreadcrumbLinkProps = Omit<PressableProps, 'style'> & {
   style?: StyleProp<ViewStyle>;
   render?: RenderProp<PressableProps, BreadcrumbLinkState>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 const createStyles = (t: Theme) => ({
@@ -28,16 +28,16 @@ const createStyles = (t: Theme) => ({
 
 const flip = () => (I18nManager.isRTL ? { transform: [{ scaleX: -1 }] } : undefined);
 
-export function Breadcrumb(props: ViewProps & { ref?: Ref<View> }) {
+export function Breadcrumb(props: ViewProps & { ref?: Ref<ComponentRef<typeof View>> }) {
   return <View role="navigation" accessibilityLabel="breadcrumb" {...props} />;
 }
 
-export function BreadcrumbList({ style, ...props }: ViewProps & { ref?: Ref<View> }) {
+export function BreadcrumbList({ style, ...props }: ViewProps & { ref?: Ref<ComponentRef<typeof View>> }) {
   const s = useStyles(createStyles);
   return <View style={[s.view.list, style]} {...props} />;
 }
 
-export function BreadcrumbItem({ style, ...props }: ViewProps & { ref?: Ref<View> }) {
+export function BreadcrumbItem({ style, ...props }: ViewProps & { ref?: Ref<ComponentRef<typeof View>> }) {
   const s = useStyles(createStyles);
   return <View style={[s.view.item, style]} {...props} />;
 }

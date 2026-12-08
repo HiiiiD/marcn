@@ -1,4 +1,4 @@
-import { createContext, useContext, useId, useMemo, useRef, type ReactNode, type Ref, type RefObject } from 'react';
+import { createContext, useContext, useId, useMemo, useRef, type ReactNode, type Ref, type RefObject, type ComponentRef } from 'react';
 import { Pressable, type PressableProps, type View } from 'react-native';
 import { Text } from '@/registry/marcn/ui/text';
 import { mergeRefs, renderElement, type RenderProp } from '@/registry/marcn/lib/render';
@@ -7,7 +7,7 @@ import { useControllableState } from '@/registry/marcn/lib/use-controllable-stat
 export type OverlayContextValue = {
   open: boolean;
   setOpen: (open: boolean) => void;
-  triggerRef: RefObject<View | null>;
+  triggerRef: RefObject<ComponentRef<typeof View> | null>;
   titleId: string;
   descriptionId: string;
 };
@@ -35,7 +35,7 @@ export type OverlayRootProps = {
 
 export function OverlayRoot({ open: openProp, defaultOpen = false, onOpenChange, children }: OverlayRootProps) {
   const [open, setOpen] = useControllableState({ value: openProp, defaultValue: defaultOpen, onChange: onOpenChange });
-  const triggerRef = useRef<View>(null);
+  const triggerRef = useRef<ComponentRef<typeof View>>(null);
   const id = useId();
   const value = useMemo(
     () => ({ open, setOpen, triggerRef, titleId: `${id}-title`, descriptionId: `${id}-description` }),
@@ -44,7 +44,7 @@ export function OverlayRoot({ open: openProp, defaultOpen = false, onOpenChange,
   return <OverlayContext.Provider value={value}>{children}</OverlayContext.Provider>;
 }
 
-export type OverlayTriggerProps = PressableProps & { render?: RenderProp<PressableProps, OverlayState>; ref?: Ref<View> };
+export type OverlayTriggerProps = PressableProps & { render?: RenderProp<PressableProps, OverlayState>; ref?: Ref<ComponentRef<typeof View>> };
 
 export function OverlayTrigger({ render, onPress, ref, children, ...props }: OverlayTriggerProps) {
   const ctx = useOverlay();
@@ -66,7 +66,7 @@ export function OverlayTrigger({ render, onPress, ref, children, ...props }: Ove
   );
 }
 
-export type OverlayCloseProps = PressableProps & { render?: RenderProp<PressableProps, OverlayState>; ref?: Ref<View> };
+export type OverlayCloseProps = PressableProps & { render?: RenderProp<PressableProps, OverlayState>; ref?: Ref<ComponentRef<typeof View>> };
 
 export function OverlayClose({ render, onPress, children, ...props }: OverlayCloseProps) {
   const ctx = useOverlay();

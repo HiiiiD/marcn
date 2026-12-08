@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, type ComponentRef } from 'react';
 import { Dimensions, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { fireEvent, render, screen } from '@testing-library/react-native';
@@ -9,7 +9,7 @@ type Measure = (cb: (x: number, y: number, w: number, h: number) => void) => voi
 let latest: ReturnType<typeof useAnchoredPosition>;
 
 function Harness({ measure, options }: { measure: Measure; options?: AnchoredOptions & { point?: { x: number; y: number } | null; fit?: boolean } }) {
-  const triggerRef = useRef<View | null>(null);
+  const triggerRef = useRef<ComponentRef<typeof View> | null>(null);
   latest = useAnchoredPosition(true, triggerRef, options);
   return (
     <>

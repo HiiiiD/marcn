@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useRef, type RefObject } from 'react';
+import { createContext, useContext, useMemo, useRef, type RefObject, type ComponentRef } from 'react';
 import type { View } from 'react-native';
 import { Overlay, type OverlayProps } from '@/registry/marcn/ui/overlay';
 import {
@@ -10,7 +10,7 @@ import {
   DialogDescription, DialogFooter, DialogHeader, DialogSurface, DialogTitle, type SurfaceProps,
 } from '@/registry/marcn/ui/dialog';
 
-type AlertContextValue = { cancelRef: RefObject<View | null> };
+type AlertContextValue = { cancelRef: RefObject<ComponentRef<typeof View> | null> };
 
 const AlertContext = createContext<AlertContextValue | null>(null);
 
@@ -23,7 +23,7 @@ function useAlert() {
 export type AlertDialogProps = OverlayRootProps;
 
 export function AlertDialog(props: AlertDialogProps) {
-  const cancelRef = useRef<View>(null);
+  const cancelRef = useRef<ComponentRef<typeof View>>(null);
   const value = useMemo(() => ({ cancelRef }), []);
   return (
     <AlertContext.Provider value={value}>

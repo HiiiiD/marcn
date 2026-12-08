@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import type { PressableProps, StyleProp, View, ViewStyle } from 'react-native';
 import type { RenderProp } from '@/registry/marcn/lib/render';
 
@@ -10,5 +10,5 @@ export type ButtonProps = Omit<PressableProps, 'style'> & {
   size?: ButtonSize;
   style?: StyleProp<ViewStyle>;
   render?: RenderProp<PressableProps, ButtonState>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };

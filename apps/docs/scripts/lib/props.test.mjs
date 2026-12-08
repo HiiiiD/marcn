@@ -1,3 +1,4 @@
+import type { ComponentRef } from 'react';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -61,7 +62,7 @@ test('extractItem dedupes and drops parts with nothing to show', () => {
 
 test('prints declared type text instead of expanding aliases', () => {
   const fxPart = byPart(extractor.extract(fx('basic.tsx')), 'Fx');
-  assert.equal(fxPart.props.find((p) => p.name === 'ref').type, 'Ref<View>');
+  assert.equal(fxPart.props.find((p) => p.name === 'ref').type, 'Ref<ComponentRef<typeof View>>');
 });
 
 test('shared descriptions fill gaps but never override JSDoc', () => {

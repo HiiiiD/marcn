@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import type { ReactNode, Ref, ComponentRef } from 'react';
 import type { TextInput, TextInputProps, View, ViewProps } from 'react-native';
 import type { RenderProp } from '@/registry/marcn/lib/render';
 
@@ -16,7 +16,7 @@ export type InputOTPProps = Omit<ViewProps, 'children'> &
     pattern?: RegExp;
     disabled?: boolean;
     'aria-invalid'?: boolean;
-    inputRef?: Ref<TextInput>;
+    inputRef?: Ref<ComponentRef<typeof TextInput>>;
     render?: RenderProp<ViewProps, InputOTPState>;
-    ref?: Ref<View>;
+    ref?: Ref<ComponentRef<typeof View>>;
   };

@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, View, type PressableProps } from 'react-native';
 import { Button, type ButtonState } from '@/registry/marcn/ui/button';
 import { Text } from '@/registry/marcn/ui/text';
@@ -168,14 +168,14 @@ test('disabled Button with an element render reports disabled and ignores press'
 });
 
 test.each([['default path', undefined], ['render element path', <Pressable key="p" />]])('ref reaches the host (%s)', (_name, renderEl) => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(<Button ref={ref} render={renderEl}>Go</Button>);
   expect(ref.current).not.toBeNull();
 });
 
 test('ref passed to Button and to the rendered element both receive the host', () => {
-  const ours = createRef<View>();
-  const theirs = createRef<View>();
+  const ours = createRef<ComponentRef<typeof View>>();
+  const theirs = createRef<ComponentRef<typeof View>>();
   render(<Button ref={ours} render={<Pressable ref={theirs} />}>Go</Button>);
   expect(ours.current).not.toBeNull();
   expect(theirs.current).toBe(ours.current);

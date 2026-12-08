@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { AccessibilityInfo, Text, View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { PortalHost } from '@/registry/marcn/ui/portal';
@@ -8,7 +8,7 @@ import {
 } from '@/registry/marcn/ui/alert-dialog';
 import { mockBackHandler } from '../back-handler';
 
-type Actions = { onAction?: () => void; onCancel?: () => void; cancelRef?: React.Ref<View> };
+type Actions = { onAction?: () => void; onCancel?: () => void; cancelRef?: React.Ref<ComponentRef<typeof View>> };
 
 function setup(props: AlertDialogProps = {}, content: AlertDialogContentProps = {}, actions: Actions = {}) {
   return render(
@@ -77,7 +77,7 @@ test('Action and Cancel call their handlers and close', () => {
 
 test('moves accessibility focus to Cancel on open', () => {
   const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
-  const cancelRef = createRef<View>();
+  const cancelRef = createRef<ComponentRef<typeof View>>();
   setup({}, {}, { cancelRef });
   fireEvent.press(screen.getByText('Open'));
   expect(cancelRef.current).not.toBeNull();
@@ -86,7 +86,7 @@ test('moves accessibility focus to Cancel on open', () => {
 
 test('initialFocusRef overrides the Cancel default', () => {
   const focus = jest.spyOn(AccessibilityInfo, 'sendAccessibilityEvent').mockImplementation(() => {});
-  const custom = createRef<View>();
+  const custom = createRef<ComponentRef<typeof View>>();
   render(
     <PortalHost>
       <AlertDialog defaultOpen>
@@ -102,7 +102,7 @@ test('initialFocusRef overrides the Cancel default', () => {
 });
 
 test('forwards ref to the surface', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   setup({ defaultOpen: true }, { ref });
   expect(ref.current).not.toBeNull();
 });

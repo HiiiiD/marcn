@@ -1,4 +1,4 @@
-import { createRef, useState } from 'react';
+import { createRef, useState, type ComponentRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { PortalHost } from '@/registry/marcn/ui/portal';
@@ -84,7 +84,7 @@ test('backdrop dismisses; dismissable=false does not', () => {
 });
 
 test('forwards props and ref to the surface', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   setup({ defaultOpen: true }, { testID: 'surface', ref });
   expect(screen.getByTestId('surface')).toBeOnTheScreen();
   expect(ref.current).not.toBeNull();

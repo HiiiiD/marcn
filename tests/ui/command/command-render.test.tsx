@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { Pressable, View } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { Command, CommandGroup, CommandItem, CommandList } from '@/registry/marcn/ui/command';
@@ -10,7 +10,7 @@ test('Command accepts an element render prop', () => {
 });
 
 test('Command accepts a function render prop and forwards its ref to the host', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(
     <Command ref={ref} render={(props) => <View {...props} testID="fn" />}>
       <CommandItem>A</CommandItem>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { View, type ScrollView } from 'react-native';
 import { CarouselContext, type CarouselContextValue, type ItemLayout } from '@/registry/marcn/ui/carousel/context';
 import { itemOffsets, leadingIndex, nearestIndex, neighborOffset, snapPoints } from '@/registry/marcn/ui/carousel/math';
@@ -23,7 +23,7 @@ export function Carousel({
   const defaults = useStyles(createStyles);
   const gapSize = gap ?? defaults.gap;
   const horizontal = orientation === 'horizontal';
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const [viewport, setViewport] = useState(0);
   const [contentSize, setContentSize] = useState(0);
   const offsetRef = useRef(0);

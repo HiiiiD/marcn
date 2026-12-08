@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { TextInput, View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, type InputOTPProps } from '@/registry/marcn/ui/input-otp';
@@ -182,9 +182,9 @@ test('slot render function state', () => {
 });
 
 test('refs: ref -> container, inputRef -> TextInput, slot ref -> slot', () => {
-  const ref = createRef<View>();
-  const inputRef = createRef<TextInput>();
-  const slotRef = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
+  const inputRef = createRef<ComponentRef<typeof TextInput>>();
+  const slotRef = createRef<ComponentRef<typeof View>>();
   render(
     <InputOTP maxLength={1} ref={ref} inputRef={inputRef} accessibilityLabel="Code">
       <InputOTPSlot index={0} ref={slotRef} />

@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react-native';
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { View } from 'react-native';
 import { AspectRatio } from '@/registry/marcn/ui/aspect-ratio';
 
@@ -24,7 +24,7 @@ test('render function receives props', () => {
 });
 
 test('ref reaches the host view', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(<AspectRatio ref={ref} />);
   expect(ref.current).not.toBeNull();
 });

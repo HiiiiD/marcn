@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
@@ -133,7 +133,7 @@ test('disabled ignores gestures', () => {
 });
 
 test('root supports ref and render element form', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(<Slider testID="root" ref={ref} />);
   expect(ref.current).not.toBeNull();
 });

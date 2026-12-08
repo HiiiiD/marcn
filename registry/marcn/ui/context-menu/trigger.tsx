@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import type { ReactNode, Ref, ComponentRef } from 'react';
 import { Pressable, type AccessibilityActionEvent, type GestureResponderEvent, type PressableProps, type View } from 'react-native';
 import { asText, useOverlay, type OverlayState } from '@/registry/marcn/ui/overlay/overlay-root';
 import { mergeRefs, renderElement, type RenderProp } from '@/registry/marcn/lib/render';
@@ -6,7 +6,7 @@ import { usePoint } from '@/registry/marcn/ui/context-menu/context';
 
 export type ContextMenuTriggerProps = PressableProps & {
   render?: RenderProp<PressableProps, OverlayState>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export function ContextMenuTrigger({ render, onLongPress, onAccessibilityAction, ref, children, ...props }: ContextMenuTriggerProps) {

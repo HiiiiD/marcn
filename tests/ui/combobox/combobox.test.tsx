@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { Keyboard, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { PortalHost } from '@/registry/marcn/ui/portal';
@@ -383,7 +383,7 @@ test('a long list opens with the selected option scrolled into view', () => {
   const scrollTo = jest
     .spyOn(ScrollView.prototype as unknown as { scrollTo: (o: { y: number; animated: boolean }) => void }, 'scrollTo')
     .mockImplementation(() => {});
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   const items = Array.from({ length: 300 }, (_, i) => `n${i}`);
   render(
     <PortalHost>

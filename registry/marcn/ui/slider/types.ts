@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import type { View, ViewProps } from 'react-native';
 import type { RenderProp } from '@/registry/marcn/lib/render';
 
@@ -16,7 +16,7 @@ export type SliderProps = Omit<ViewProps, 'children'> & {
   inverted?: boolean;
   disabled?: boolean;
   render?: RenderProp<ViewProps, SliderState>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 // Mutable snapshot of the latest props/state so the gesture can be created once and never re-attached mid-drag.

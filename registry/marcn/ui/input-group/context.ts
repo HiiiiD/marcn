@@ -1,9 +1,9 @@
-import { createContext, useContext, type RefObject } from 'react';
+import { createContext, useContext, type RefObject, type ComponentRef } from 'react';
 import type { TextInput } from 'react-native';
 
 export type GroupContext = {
   disabled: boolean;
-  controlRef: RefObject<TextInput | null>;
+  controlRef: RefObject<ComponentRef<typeof TextInput> | null>;
   setFocused: (value: boolean) => void;
   setInvalid: (value: boolean) => void;
 };

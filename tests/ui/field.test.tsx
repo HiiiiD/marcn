@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { Text as RNText, View } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { lightColors } from '@/registry/marcn/lib/theme';
@@ -95,7 +95,7 @@ test('group, set and legend render', () => {
 });
 
 test('render prop receives state and ref reaches host', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   const fn = jest.fn((props: object, state: { invalid: boolean; disabled: boolean }) => (
     <View {...props} testID={`s-${state.invalid}`} />
   ));

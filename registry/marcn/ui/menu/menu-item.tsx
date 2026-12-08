@@ -1,4 +1,4 @@
-import { Children, createContext, useContext, type ReactNode, type Ref } from 'react';
+import { Children, createContext, useContext, type ReactNode, type Ref, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import { useOverlay } from '@/registry/marcn/ui/overlay/overlay-root';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
@@ -42,7 +42,7 @@ export type MenuItemRowProps = Omit<PressableProps, 'style'> & {
   indicatorSide?: 'start' | 'end';
   style?: StyleProp<ViewStyle>;
   render?: RenderProp<PressableProps, { pressed: boolean }>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export function MenuItemRow({

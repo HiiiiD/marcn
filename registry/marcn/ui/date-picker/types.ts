@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import type { StyleProp, View, ViewStyle } from 'react-native';
 import type { AnchoredOptions } from '@/registry/marcn/lib/use-anchored-position';
 import type { CalendarProps, DateRange } from '@/registry/marcn/ui/calendar';
@@ -35,5 +35,5 @@ export type DatePickerProps = ModeProps &
     testID?: string;
     style?: StyleProp<ViewStyle>;
     contentStyle?: StyleProp<ViewStyle>;
-    ref?: Ref<View>;
+    ref?: Ref<ComponentRef<typeof View>>;
   };
