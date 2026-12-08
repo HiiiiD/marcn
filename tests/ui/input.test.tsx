@@ -2,10 +2,6 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Input } from '@/registry/marcn/ui/input';
 import { darkColors, lightColors } from '@/registry/marcn/lib/theme';
 import { setScheme } from '../scheme';
-import { setReducedMotion } from '@/tests/motion';
-
-// Eased styles are covered in tests/lib/use-eased-style; these assert the settled result.
-beforeEach(() => setReducedMotion(true));
 
 test('renders placeholder and forwards text changes', () => {
   const onChangeText = jest.fn();

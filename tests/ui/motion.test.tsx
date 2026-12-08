@@ -26,65 +26,62 @@ const advance = (ms: number) => act(() => { jest.advanceTimersByTime(ms); });
 const bg = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style).backgroundColor as string;
 
 describe('press feedback', () => {
-  test.each([
-    ['default path', undefined],
-    ['render path', <Pressable key="r" testID="b" />],
-  ])('Button eases in and out (%s)', (_name, element) => {
-    jest.useFakeTimers();
-    render(<Button variant="outline" testID="b" render={element}>Go</Button>);
-    const el = screen.getByTestId('b');
+  test('Button settles on the pressed style and back, and first renders settled', () => {
+    const spy = jest.spyOn(reanimated, 'withTiming');
+    render(<Button variant="outline" testID="b">Go</Button>);
     expect(bg('b')).toBe(lightColors.background);
-    fireEvent(el, 'pressIn');
-    advance(MOVE.duration / 2);
-    expect(bg('b')).toMatch(/^rgba\(/);
-    advance(MOVE.duration);
+    fireEvent(screen.getByTestId('b'), 'pressIn');
+    expect(spy).toHaveBeenLastCalledWith(1, expect.objectContaining({ duration: MOVE.duration, reduceMotion: ReduceMotion.System }));
     expect(bg('b')).toBe(lightColors.accent);
-    fireEvent(el, 'pressOut');
-    advance(MOVE.duration * 2);
+    fireEvent(screen.getByTestId('b'), 'pressOut');
     expect(bg('b')).toBe(lightColors.background);
   });
 
-  test('Button is instant with Reduce Motion', () => {
-    setReducedMotion(true);
-    render(<Button variant="outline" testID="b">Go</Button>);
+  test('Button dims on press through opacity', () => {
+    render(<Button testID="b">Go</Button>);
+    fireEvent(screen.getByTestId('b'), 'pressIn');
+    expect(StyleSheet.flatten(screen.getByTestId('b').props.style).opacity).toBe(0.9);
+  });
+
+  test('the render path stays on plain React state, with no easing', () => {
+    const spy = jest.spyOn(reanimated, 'withTiming');
+    render(<Button variant="outline" testID="b" render={<Pressable />}>Go</Button>);
     fireEvent(screen.getByTestId('b'), 'pressIn');
     expect(bg('b')).toBe(lightColors.accent);
+    fireEvent(screen.getByTestId('b'), 'pressOut');
+    expect(bg('b')).toBe(lightColors.background);
+    expect(spy).not.toHaveBeenCalled();
   });
 
-  test('Toggle background eases between states and does not animate on first render', () => {
-    jest.useFakeTimers();
+  test('Toggle settles between states and does not animate on first render', () => {
+    const spy = jest.spyOn(reanimated, 'withTiming');
     render(<Toggle testID="t" defaultPressed>Bold</Toggle>);
     expect(bg('t')).toBe(lightColors.accent);
     fireEvent.press(screen.getByTestId('t'));
-    advance(MOVE.duration / 2);
-    expect(bg('t')).toMatch(/^rgba\(/);
-    advance(MOVE.duration);
-    expect(bg('t')).toBe('transparent');
+    expect(bg('t')).toBe(`${lightColors.muted}00`);
+  });
+
+  test('the Toggle render path stays instant', () => {
+    const spy = jest.spyOn(reanimated, 'withTiming');
+    render(<Toggle testID="t" render={<Pressable />}>Bold</Toggle>);
+    fireEvent(screen.getByTestId('t'), 'pressIn');
+    expect(bg('t')).toBe(lightColors.muted);
+    expect(spy).not.toHaveBeenCalled();
   });
 });
 
 describe('Input border', () => {
   const border = () => StyleSheet.flatten(screen.getByTestId('i').props.style).borderColor as string;
 
-  test('eases to the focus ring and back', () => {
-    jest.useFakeTimers();
+  test('settles on the focus ring and back, timed with Reduce Motion support', () => {
+    const spy = jest.spyOn(reanimated, 'withTiming');
     render(<Input testID="i" />);
     expect(border()).toBe(lightColors.input);
     fireEvent(screen.getByTestId('i'), 'focus');
-    advance(MOVE.duration / 2);
-    expect(border()).toMatch(/^rgba\(/);
-    advance(MOVE.duration);
+    expect(spy).toHaveBeenLastCalledWith(1, expect.objectContaining({ duration: MOVE.duration, reduceMotion: ReduceMotion.System }));
     expect(border()).toBe(lightColors.ring);
     fireEvent(screen.getByTestId('i'), 'blur');
-    advance(MOVE.duration * 2);
     expect(border()).toBe(lightColors.input);
-  });
-
-  test('is instant with Reduce Motion', () => {
-    setReducedMotion(true);
-    render(<Input testID="i" />);
-    fireEvent(screen.getByTestId('i'), 'focus');
-    expect(border()).toBe(lightColors.ring);
   });
 });
 

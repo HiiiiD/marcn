@@ -44,7 +44,7 @@ Components install with a shared `theme.ts` in your `lib` alias. Edit its tokens
 
 ## Components
 
-`icon`, `text`, `button`, `badge`, `card`, `input`, `textarea`, `label`, `alert`, `skeleton`, `separator`, `spinner`, `empty`, `item`, `avatar`, `switch`, `checkbox`, `radio-group`, `progress`, `collapsible`, `accordion`, `tabs`, `toggle`, `toggle-group`, `slider`, `dialog`, `popover`, `sheet`, `drawer`, `alert-dialog`, `tooltip`, `dropdown-menu`, `context-menu`, `select`, `combobox`, `command`, `calendar`, `date-picker`, `input-otp`, `field`, `form-hook-form`, `form-tanstack`, `sonner`, `breadcrumb`, `pagination`, `table`, `data-table`, `button-group`, `input-group`, `scroll-area`, `carousel`, `chart`, `aspect-ratio`, plus the `theme`, `render`, `scale`, `use-controllable-state`, `search-filter`, `popover-position`, `back-stack`, `motion`, `use-eased-style`, `use-presence`, `use-keyboard-inset` and `use-anchored-position` lib items. `portal`, `overlay` and `menu` (shared infrastructure with JSX) are `ui` items.
+`icon`, `text`, `button`, `badge`, `card`, `input`, `textarea`, `label`, `alert`, `skeleton`, `separator`, `spinner`, `empty`, `item`, `avatar`, `switch`, `checkbox`, `radio-group`, `progress`, `collapsible`, `accordion`, `tabs`, `toggle`, `toggle-group`, `slider`, `dialog`, `popover`, `sheet`, `drawer`, `alert-dialog`, `tooltip`, `dropdown-menu`, `context-menu`, `select`, `combobox`, `command`, `calendar`, `date-picker`, `input-otp`, `field`, `form-hook-form`, `form-tanstack`, `sonner`, `breadcrumb`, `pagination`, `table`, `data-table`, `button-group`, `input-group`, `scroll-area`, `carousel`, `chart`, `aspect-ratio`, plus the `theme`, `render`, `scale`, `use-controllable-state`, `search-filter`, `popover-position`, `back-stack`, `motion`, `use-presence`, `use-keyboard-inset` and `use-anchored-position` lib items. `portal`, `overlay` and `menu` (shared infrastructure with JSX) are `ui` items.
 
 Components are designed to be edited in place: once added, the code is yours.
 
@@ -115,7 +115,7 @@ Differences on native: `Tooltip` opens on long press (there is no hover) and clo
 
 ## Motion
 
-Every animation reads its timing from one module, `motion` (shadcn Nova's values: `ENTER` and `EXIT` 100ms, `MOVE` 150ms, `SLIDE` 200ms, plus `ZOOM_FROM` and `SLIDE_DISTANCE`). Edit it to retune the whole kit. Each Reanimated config carries `reduceMotion: ReduceMotion.System` and the JS-driven pieces (`use-eased-style`, `use-presence`, spinner, skeleton, caret) check `useReducedMotion()`, so with the system Reduce Motion setting on, state changes are instant and loops stand still. Nothing animates on first render.
+Every animation reads its timing from one module, `motion` (shadcn Nova's values: `ENTER` and `EXIT` 100ms, `MOVE` 150ms, `SLIDE` 200ms, plus `ZOOM_FROM` and `SLIDE_DISTANCE`). Edit it to retune the whole kit. Each Reanimated config carries `reduceMotion: ReduceMotion.System` and the JS-driven pieces (`use-presence`, spinner, skeleton, caret) check `useReducedMotion()`, so with the system Reduce Motion setting on, state changes are instant and loops stand still. Nothing animates on first render.
 
 Dialogs, alert dialogs, popovers, menus, tooltips and comboboxes fade and zoom from 95%; anchored surfaces also slide in from their trigger side. Sheets slide over 200ms (ease-in-out), and snap or drag releases settle on the same curve without overshoot. Button press, Toggle, and the Input, InputGroup and Textarea border ease between states, and the Tabs highlight slides to the selected trigger.
 

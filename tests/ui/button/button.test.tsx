@@ -5,10 +5,6 @@ import { Button, type ButtonState } from '@/registry/marcn/ui/button';
 import { Text } from '@/registry/marcn/ui/text';
 import { darkColors, lightColors } from '@/registry/marcn/lib/theme';
 import { setScheme } from '../../scheme';
-import { setReducedMotion } from '@/tests/motion';
-
-// Eased styles are covered in tests/lib/use-eased-style; these assert the settled result.
-beforeEach(() => setReducedMotion(true));
 
 test('renders a button role and fires onPress', () => {
   const onPress = jest.fn();

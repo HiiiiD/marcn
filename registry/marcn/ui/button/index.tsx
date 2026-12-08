@@ -1,60 +1,72 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, type PressableProps, type ViewStyle } from 'react-native';
+import Animated, { interpolate, interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { MOVE, timing } from '@/registry/marcn/lib/motion';
 import { renderElement } from '@/registry/marcn/lib/render';
 import { useStyles } from '@/registry/marcn/lib/theme';
-import { useEasedStyle } from '@/registry/marcn/lib/use-eased-style';
 import { Text, TextStyleContext } from '@/registry/marcn/ui/text';
 import { createStyles } from '@/registry/marcn/ui/button/styles';
 import type { ButtonProps } from '@/registry/marcn/ui/button/types';
 
 export * from '@/registry/marcn/ui/button/types';
 
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+// A transparent rest color blended in RGB would pass through black, so fade the target's own color instead.
+const faded = (color: string) => (/^#[0-9a-f]{6}$/i.test(color) ? `${color}00` : color);
+
 export function Button({ variant = 'default', size = 'default', style, disabled, render, children, onPressIn, onPressOut, ...props }: ButtonProps) {
   const s = useStyles(createStyles);
   const [pressed, setPressed] = useState(false);
+  const down = useSharedValue(0);
   const role = variant === 'link' ? 'link' : 'button';
   const content = typeof children === 'string' || typeof children === 'number' ? <Text>{children}</Text> : children;
   const rest: ViewStyle = StyleSheet.flatten(s.variant[variant]);
-  const down: ViewStyle = StyleSheet.flatten(s.pressed[variant]);
-  const rested = rest.backgroundColor ?? 'transparent';
-  const eased = useEasedStyle({
-    opacity: pressed ? Number(down.opacity ?? 1) : 1,
-    backgroundColor: String(pressed ? (down.backgroundColor ?? rested) : rested),
-  });
-  const layers = [
+  const pressedStyle: ViewStyle = StyleSheet.flatten(s.pressed[variant]);
+  const restColor = String(rest.backgroundColor ?? 'transparent');
+  const pressedColor = String(pressedStyle.backgroundColor ?? restColor);
+  const pressedOpacity = Number(pressedStyle.opacity ?? 1);
+  const eased = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(down.value, [0, 1], [restColor === 'transparent' ? faded(pressedColor) : restColor, pressedColor]),
+    opacity: interpolate(down.value, [0, 1], [1, pressedOpacity]),
+  }));
+  const layers = (isPressed: boolean) => [
     s.base.root,
     s.variant[variant],
     s.size[size],
-    eased,
+    isPressed && s.pressed[variant],
     disabled && s.base.disabled,
     style,
   ];
 
   if (!render) {
+    const ease = (to: number) => {
+      down.value = withTiming(to, timing(MOVE));
+    };
     return (
       <TextStyleContext.Provider value={s.text[variant]}>
-        <Pressable
+        <AnimatedPressable
           accessibilityRole={role}
           accessibilityState={{ disabled: !!disabled }}
           disabled={disabled}
-          style={layers}
+          style={[s.base.root, s.variant[variant], s.size[size], eased, disabled && s.base.disabled, style]}
           {...props}
           onPressIn={(e) => {
-            setPressed(true);
+            ease(1);
             onPressIn?.(e);
           }}
           onPressOut={(e) => {
-            setPressed(false);
+            ease(0);
             onPressOut?.(e);
           }}
         >
           {content}
-        </Pressable>
+        </AnimatedPressable>
       </TextStyleContext.Provider>
     );
   }
 
-  // Pressed is tracked here on both paths: a rendered Link/View may not accept Pressable's function style.
+  // A rendered Link/Animated.View may not accept Pressable's function style, so pressed is tracked here.
   return (
     <TextStyleContext.Provider value={s.text[variant]}>
       {renderElement(
@@ -64,7 +76,7 @@ export function Button({ variant = 'default', size = 'default', style, disabled,
           accessibilityRole: role,
           accessibilityState: { disabled: !!disabled },
           disabled,
-          style: layers,
+          style: layers(pressed),
           ...props,
           onPressIn: (e) => {
             setPressed(true);

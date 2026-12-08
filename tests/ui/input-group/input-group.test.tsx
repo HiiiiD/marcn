@@ -10,10 +10,6 @@ import {
   InputGroupTextarea,
 } from '@/registry/marcn/ui/input-group';
 import { lightColors } from '@/registry/marcn/lib/theme';
-import { setReducedMotion } from '@/tests/motion';
-
-// Eased styles are covered in tests/lib/use-eased-style; these assert the settled result.
-beforeEach(() => setReducedMotion(true));
 
 test('group owns the border and the control is borderless', () => {
   render(
