@@ -35,15 +35,18 @@ test('null is indeterminate: no now and an empty fill', () => {
   expect(screen.getByTestId('progress-indicator')).toHaveStyle({ width: '0%' });
 });
 
-test('style goes to the root, the track is styled through ProgressTrack', () => {
+test('style goes to the root, and a ProgressTrack child replaces the built-in bar', () => {
   render(
     <Progress value={10} style={{ marginTop: 7 }}>
-      <ProgressTrack style={{ height: 2 }} testID="track" />
+      <ProgressTrack style={{ height: 2 }} testID="track">
+        <ProgressIndicator style={{ backgroundColor: 'green' }} />
+      </ProgressTrack>
     </Progress>,
   );
   expect(screen.getByRole('progressbar')).toHaveStyle({ marginTop: 7 });
   expect(screen.getByTestId('track')).toHaveStyle({ height: 2 });
-  expect(screen.getByTestId('progress-indicator')).toHaveStyle({ backgroundColor: lightColors.primary });
+  expect(screen.getAllByTestId('progress-indicator')).toHaveLength(1);
+  expect(screen.getByTestId('progress-indicator')).toHaveStyle({ backgroundColor: 'green' });
 });
 
 test('children render before the track', () => {
@@ -129,6 +132,28 @@ describe('render', () => {
     );
     expect(screen.getByTestId('t')).toBeTruthy();
     expect(screen.getByTestId('i')).toHaveStyle({ backgroundColor: lightColors.primary });
+  });
+
+  test('a rendered indicator gets a static width instead of an animated style', () => {
+    const spy = jest.spyOn(reanimated, 'withTiming');
+    const { rerender } = render(
+      <Progress value={30}>
+        <ProgressTrack>
+          <ProgressIndicator render={<View testID="i" />} />
+        </ProgressTrack>
+      </Progress>,
+    );
+    expect(screen.getByTestId('i')).toHaveStyle({ width: '30%' });
+    rerender(
+      <Progress value={70}>
+        <ProgressTrack>
+          <ProgressIndicator render={<View testID="i" />} />
+        </ProgressTrack>
+      </Progress>,
+    );
+    expect(screen.getByTestId('i')).toHaveStyle({ width: '70%' });
+    expect(spy).not.toHaveBeenCalled();
+    spy.mockRestore();
   });
 
   test('element form on the label and value', () => {

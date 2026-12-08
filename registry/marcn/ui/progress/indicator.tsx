@@ -18,11 +18,13 @@ export function ProgressIndicator({ render, style, ...props }: ProgressIndicator
   const previous = useRef(pct);
 
   useEffect(() => {
-    if (previous.current === pct) return;
+    if (render || previous.current === pct) return;
     previous.current = pct;
     width.value = value === null ? 0 : withTiming(pct, timing(MOVE));
-  }, [pct, value]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pct, value, render]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const animated = useAnimatedStyle(() => ({ width: `${width.value}%` }));
-  return renderElement(Animated.View, render, { testID: 'progress-indicator', style: [s.indicator, animated, style], ...props } as ViewProps);
+  // A rendered element may not accept an animated style, so the render path gets a static width.
+  const fill = render ? { width: `${pct}%` as const } : animated;
+  return renderElement(Animated.View, render, { testID: 'progress-indicator', style: [s.indicator, fill, style], ...props } as ViewProps);
 }
