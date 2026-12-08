@@ -46,7 +46,12 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Pressable button with default, destructive, outline, secondary, ghost and link variants.",
-      "registryDependencies": ["@marcn/theme", "@marcn/text", "@marcn/render"],
+      "registryDependencies": [
+        "@marcn/theme",
+        "@marcn/text",
+        "@marcn/render",
+        "@marcn/use-eased-style"
+      ],
       "files": [
         { "path": "registry/marcn/ui/button/index.tsx", "type": "registry:ui" },
         { "path": "registry/marcn/ui/button/styles.ts", "type": "registry:ui" },
@@ -74,7 +79,7 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Text input with focus, error (aria-invalid) and disabled states.",
-      "registryDependencies": ["@marcn/theme"],
+      "registryDependencies": ["@marcn/theme", "@marcn/use-eased-style"],
       "files": [{ "path": "registry/marcn/ui/input.tsx", "type": "registry:ui" }]
     },
     {
@@ -170,7 +175,7 @@
       "title": "Switch",
       "description": "Animated on/off toggle.",
       "dependencies": ["react-native-reanimated@4.5.1"],
-      "registryDependencies": ["@marcn/theme"],
+      "registryDependencies": ["@marcn/theme", "@marcn/motion"],
       "files": [{ "path": "registry/marcn/ui/switch.tsx", "type": "registry:ui" }]
     },
     {
@@ -218,7 +223,7 @@
       "title": "Collapsible",
       "description": "Expandable region with an animated height, trigger and content parts.",
       "dependencies": ["react-native-reanimated@4.5.1"],
-      "registryDependencies": ["@marcn/render", "@marcn/use-controllable-state"],
+      "registryDependencies": ["@marcn/render", "@marcn/use-controllable-state", "@marcn/motion"],
       "files": [
         { "path": "registry/marcn/ui/collapsible/index.tsx", "type": "registry:ui" },
         { "path": "registry/marcn/ui/collapsible/content.tsx", "type": "registry:ui" },
@@ -258,16 +263,19 @@
         "@marcn/theme",
         "@marcn/render",
         "@marcn/use-controllable-state",
-        "@marcn/text"
+        "@marcn/text",
+        "@marcn/motion"
       ],
       "files": [
         { "path": "registry/marcn/ui/tabs/index.tsx", "type": "registry:ui" },
         { "path": "registry/marcn/ui/tabs/content.tsx", "type": "registry:ui" },
         { "path": "registry/marcn/ui/tabs/context.ts", "type": "registry:ui" },
+        { "path": "registry/marcn/ui/tabs/indicator.tsx", "type": "registry:ui" },
         { "path": "registry/marcn/ui/tabs/list.tsx", "type": "registry:ui" },
         { "path": "registry/marcn/ui/tabs/styles.ts", "type": "registry:ui" },
         { "path": "registry/marcn/ui/tabs/trigger.tsx", "type": "registry:ui" }
-      ]
+      ],
+      "dependencies": ["react-native-reanimated@4.5.1"]
     },
     {
       "name": "toggle",
@@ -278,7 +286,8 @@
         "@marcn/theme",
         "@marcn/render",
         "@marcn/use-controllable-state",
-        "@marcn/text"
+        "@marcn/text",
+        "@marcn/use-eased-style"
       ],
       "files": [
         { "path": "registry/marcn/ui/toggle/index.tsx", "type": "registry:ui" },
@@ -337,7 +346,8 @@
       "registryDependencies": [
         "@marcn/popover-position",
         "@marcn/use-keyboard-inset",
-        "@marcn/use-presence"
+        "@marcn/use-presence",
+        "@marcn/motion"
       ],
       "files": [{ "path": "registry/marcn/lib/use-anchored-position.ts", "type": "registry:lib" }]
     },
@@ -372,12 +382,30 @@
       "files": [{ "path": "registry/marcn/lib/back-stack.ts", "type": "registry:lib" }]
     },
     {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "Motion",
+      "description": "Shared durations, easings and Reduce Motion-aware timing configs for every animated component.",
+      "dependencies": ["react-native-reanimated@4.5.1"],
+      "files": [{ "path": "registry/marcn/lib/motion.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "use-eased-style",
+      "type": "registry:lib",
+      "title": "useEasedStyle",
+      "description": "Eases numbers and colors toward a target in JS; instant under Reduce Motion.",
+      "dependencies": ["react-native-reanimated@4.5.1"],
+      "registryDependencies": ["@marcn/motion"],
+      "files": [{ "path": "registry/marcn/lib/use-eased-style.ts", "type": "registry:lib" }]
+    },
+    {
       "name": "use-presence",
       "type": "registry:lib",
       "title": "usePresence",
       "description": "Keeps overlay content mounted through its exit animation; useProgress animates 0 to 1.",
       "dependencies": ["react-native-reanimated@4.5.1"],
-      "files": [{ "path": "registry/marcn/lib/use-presence.ts", "type": "registry:lib" }]
+      "files": [{ "path": "registry/marcn/lib/use-presence.ts", "type": "registry:lib" }],
+      "registryDependencies": ["@marcn/motion"]
     },
     {
       "name": "use-keyboard-inset",
@@ -385,7 +413,8 @@
       "title": "useKeyboardInset",
       "description": "Keyboard height as React state and as an animated shared value.",
       "dependencies": ["react-native-reanimated@4.5.1", "react-native-safe-area-context@~5.7.0"],
-      "files": [{ "path": "registry/marcn/lib/use-keyboard-inset.ts", "type": "registry:lib" }]
+      "files": [{ "path": "registry/marcn/lib/use-keyboard-inset.ts", "type": "registry:lib" }],
+      "registryDependencies": ["@marcn/motion"]
     },
     {
       "name": "portal",
@@ -410,7 +439,8 @@
         "@marcn/use-presence",
         "@marcn/render",
         "@marcn/use-controllable-state",
-        "@marcn/text"
+        "@marcn/text",
+        "@marcn/motion"
       ],
       "files": [
         { "path": "registry/marcn/ui/overlay/index.tsx", "type": "registry:ui" },
@@ -434,7 +464,8 @@
         "@marcn/icon",
         "@marcn/overlay",
         "@marcn/use-presence",
-        "@marcn/use-keyboard-inset"
+        "@marcn/use-keyboard-inset",
+        "@marcn/motion"
       ],
       "files": [
         { "path": "registry/marcn/ui/dialog/index.tsx", "type": "registry:ui" },
@@ -478,7 +509,8 @@
         "@marcn/overlay",
         "@marcn/use-controllable-state",
         "@marcn/use-presence",
-        "@marcn/use-keyboard-inset"
+        "@marcn/use-keyboard-inset",
+        "@marcn/motion"
       ],
       "files": [
         { "path": "registry/marcn/ui/sheet/index.tsx", "type": "registry:ui" },
@@ -760,7 +792,8 @@
         "@marcn/theme",
         "@marcn/button",
         "@marcn/icon",
-        "@marcn/text"
+        "@marcn/text",
+        "@marcn/motion"
       ],
       "files": [
         { "path": "registry/marcn/ui/sonner/index.tsx", "type": "registry:ui" },
@@ -783,7 +816,7 @@
       "title": "Scroll area",
       "description": "ScrollView with a themed scrollbar thumb that fades in while scrolling.",
       "dependencies": ["react-native-reanimated@4.5.1"],
-      "registryDependencies": ["@marcn/theme"],
+      "registryDependencies": ["@marcn/theme", "@marcn/motion"],
       "files": [
         { "path": "registry/marcn/ui/scroll-area/index.tsx", "type": "registry:ui" },
         { "path": "registry/marcn/ui/scroll-area/context.ts", "type": "registry:ui" },
@@ -811,7 +844,8 @@
         "@marcn/button",
         "@marcn/input",
         "@marcn/textarea",
-        "@marcn/text"
+        "@marcn/text",
+        "@marcn/use-eased-style"
       ],
       "files": [
         { "path": "registry/marcn/ui/input-group/index.tsx", "type": "registry:ui" },

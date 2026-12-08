@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Pressable, type PressableProps } from 'react-native';
+import { Pressable, StyleSheet, type PressableProps, type ViewStyle } from 'react-native';
 import { renderElement } from '@/registry/marcn/lib/render';
 import { useStyles } from '@/registry/marcn/lib/theme';
+import { useEasedStyle } from '@/registry/marcn/lib/use-eased-style';
 import { Text, TextStyleContext } from '@/registry/marcn/ui/text';
 import { createStyles } from '@/registry/marcn/ui/button/styles';
 import type { ButtonProps } from '@/registry/marcn/ui/button/types';
@@ -13,11 +14,18 @@ export function Button({ variant = 'default', size = 'default', style, disabled,
   const [pressed, setPressed] = useState(false);
   const role = variant === 'link' ? 'link' : 'button';
   const content = typeof children === 'string' || typeof children === 'number' ? <Text>{children}</Text> : children;
-  const layers = (isPressed: boolean) => [
+  const rest: ViewStyle = StyleSheet.flatten(s.variant[variant]);
+  const down: ViewStyle = StyleSheet.flatten(s.pressed[variant]);
+  const rested = rest.backgroundColor ?? 'transparent';
+  const eased = useEasedStyle({
+    opacity: pressed ? Number(down.opacity ?? 1) : 1,
+    backgroundColor: String(pressed ? (down.backgroundColor ?? rested) : rested),
+  });
+  const layers = [
     s.base.root,
     s.variant[variant],
     s.size[size],
-    isPressed && s.pressed[variant],
+    eased,
     disabled && s.base.disabled,
     style,
   ];
@@ -29,10 +37,16 @@ export function Button({ variant = 'default', size = 'default', style, disabled,
           accessibilityRole={role}
           accessibilityState={{ disabled: !!disabled }}
           disabled={disabled}
-          onPressIn={onPressIn}
-          onPressOut={onPressOut}
-          style={({ pressed: isPressed }) => layers(isPressed)}
+          style={layers}
           {...props}
+          onPressIn={(e) => {
+            setPressed(true);
+            onPressIn?.(e);
+          }}
+          onPressOut={(e) => {
+            setPressed(false);
+            onPressOut?.(e);
+          }}
         >
           {content}
         </Pressable>
@@ -40,7 +54,7 @@ export function Button({ variant = 'default', size = 'default', style, disabled,
     );
   }
 
-  // A rendered Link/Animated.View may not accept Pressable's function style, so pressed is tracked here.
+  // Pressed is tracked here on both paths: a rendered Link/View may not accept Pressable's function style.
   return (
     <TextStyleContext.Provider value={s.text[variant]}>
       {renderElement(
@@ -50,7 +64,7 @@ export function Button({ variant = 'default', size = 'default', style, disabled,
           accessibilityRole: role,
           accessibilityState: { disabled: !!disabled },
           disabled,
-          style: layers(pressed),
+          style: layers,
           ...props,
           onPressIn: (e) => {
             setPressed(true);

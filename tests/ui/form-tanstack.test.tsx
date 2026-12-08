@@ -6,6 +6,10 @@ import { FormField } from '@/registry/marcn/ui/form-tanstack';
 import { Input } from '@/registry/marcn/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/registry/marcn/ui/radio-group';
 import { lightColors } from '@/registry/marcn/lib/theme';
+import { setReducedMotion } from '@/tests/motion';
+
+// Eased styles are covered in tests/lib/use-eased-style; these assert the settled result.
+beforeEach(() => setReducedMotion(true));
 
 type Values = { email: string; terms: boolean; plan: string };
 let onSubmit: jest.Mock;
