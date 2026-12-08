@@ -1,4 +1,4 @@
-import { useCallback, useEffect, type Ref } from 'react';
+import { useCallback, useEffect, type Ref, type ComponentRef } from 'react';
 import { Pressable, StyleSheet, View, type LayoutChangeEvent, type ViewProps } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useBackDismiss } from '@/registry/marcn/lib/back-stack';
@@ -28,7 +28,7 @@ const createPopupStyles = (t: Theme) =>
     },
   });
 
-export type ComboboxContentProps = ViewProps & Omit<AnchoredOptions, 'side'> & { dismissable?: boolean; ref?: Ref<View> };
+export type ComboboxContentProps = ViewProps & Omit<AnchoredOptions, 'side'> & { dismissable?: boolean; ref?: Ref<ComponentRef<typeof View>> };
 
 export function ComboboxContent({ dismissable = true, ...props }: ComboboxContentProps) {
   const combobox = useCombobox();

@@ -1,5 +1,5 @@
 import type { StyleProp, ViewStyle, View } from 'react-native';
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import type { DateRange, Matcher } from '@/registry/marcn/ui/calendar/math';
 
 export type { DateRange, Matcher };
@@ -34,5 +34,5 @@ export type CalendarProps = ModeProps & {
   showOutsideDays?: boolean;
   fixedWeeks?: boolean;
   style?: StyleProp<ViewStyle>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };

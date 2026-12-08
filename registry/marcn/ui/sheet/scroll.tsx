@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type Ref } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type Ref, type ComponentRef } from 'react';
 import {
   FlatList, ScrollView,
   type FlatListProps, type NativeScrollEvent, type NativeSyntheticEvent, type ScrollViewProps,
@@ -47,8 +47,8 @@ function assign<T>(ref: Ref<T> | undefined, value: T | null) {
   else if (ref) (ref as { current: T | null }).current = value;
 }
 
-export function SheetScrollView({ ref, onScroll, ...props }: ScrollViewProps & { ref?: Ref<ScrollView> }) {
-  const inner = useRef<ScrollView | null>(null);
+export function SheetScrollView({ ref, onScroll, ...props }: ScrollViewProps & { ref?: Ref<ComponentRef<typeof ScrollView>> }) {
+  const inner = useRef<ComponentRef<typeof ScrollView> | null>(null);
   const { sheet, native, props: scroll } = useSheetScroll(() => inner.current?.scrollTo({ y: 0, animated: false }), onScroll);
   const view = (
     <ScrollView
@@ -63,8 +63,8 @@ export function SheetScrollView({ ref, onScroll, ...props }: ScrollViewProps & {
   return sheet ? <GestureDetector gesture={native}>{view}</GestureDetector> : <ScrollView {...props} onScroll={onScroll} ref={ref} />;
 }
 
-export function SheetFlatList<T>({ ref, onScroll, ...props }: FlatListProps<T> & { ref?: Ref<FlatList<T>> }) {
-  const inner = useRef<FlatList<T> | null>(null);
+export function SheetFlatList<T>({ ref, onScroll, ...props }: FlatListProps<T> & { ref?: Ref<ComponentRef<typeof FlatList<T>>> }) {
+  const inner = useRef<ComponentRef<typeof FlatList<T>> | null>(null);
   const { sheet, native, props: scroll } = useSheetScroll(() => inner.current?.scrollToOffset({ offset: 0, animated: false }), onScroll);
   const list = (
     <FlatList

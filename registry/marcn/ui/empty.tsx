@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import { StyleSheet, View, type ViewProps } from 'react-native';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
 import { useStyles, type Theme } from '@/registry/marcn/lib/theme';
@@ -26,7 +26,7 @@ const createStyles = (t: Theme) =>
     content: { width: '100%', maxWidth: 384, minWidth: 0, alignItems: 'center', gap: t.spacing[4] },
   });
 
-export type EmptyProps = ViewProps & { render?: RenderProp<ViewProps>; ref?: Ref<View> };
+export type EmptyProps = ViewProps & { render?: RenderProp<ViewProps>; ref?: Ref<ComponentRef<typeof View>> };
 
 export function Empty({ style, render, ...props }: EmptyProps) {
   const s = useStyles(createStyles);

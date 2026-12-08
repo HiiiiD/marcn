@@ -1,10 +1,10 @@
-import { createContext, useContext, type RefObject } from 'react';
+import { createContext, useContext, type RefObject, type ComponentRef } from 'react';
 import type { View } from 'react-native';
 
 export type TooltipContextValue = {
   open: boolean;
   setOpen: (open: boolean) => void;
-  triggerRef: RefObject<View | null>;
+  triggerRef: RefObject<ComponentRef<typeof View> | null>;
   alive: RefObject<boolean>;
   hint?: string;
   setHint: (hint?: string) => void;

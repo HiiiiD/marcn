@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import { StyleSheet, type LayoutChangeEvent, type View, type ViewProps } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { Overlay, type OverlayProps } from '@/registry/marcn/ui/overlay';
@@ -32,7 +32,7 @@ export const PopoverTrigger = OverlayTrigger;
 type SurfaceProps = ViewProps &
   AnchoredOptions & {
     render?: RenderProp<ViewProps>;
-    ref?: Ref<View>;
+    ref?: Ref<ComponentRef<typeof View>>;
   };
 
 export type PopoverContentProps = SurfaceProps & {

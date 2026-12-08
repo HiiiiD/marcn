@@ -1,4 +1,4 @@
-import { useContext, useEffect, type ReactNode, type Ref } from 'react';
+import { useContext, useEffect, type ReactNode, type Ref, type ComponentRef } from 'react';
 import { Pressable, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import { ChevronDown } from 'lucide-react-native';
 import { mergeRefs } from '@/registry/marcn/lib/render';
@@ -10,7 +10,7 @@ import { createFieldStyles } from '@/registry/marcn/ui/combobox/input-props';
 export type ComboboxTriggerProps = Omit<PressableProps, 'children' | 'style'> & {
   style?: StyleProp<ViewStyle>;
   children?: ReactNode;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export function ComboboxTrigger({ disabled, onPress, style, children, ref, ...props }: ComboboxTriggerProps) {

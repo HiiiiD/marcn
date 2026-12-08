@@ -1,4 +1,4 @@
-import type { RefObject } from 'react';
+import type { RefObject, ComponentRef } from 'react';
 import type { TextInput, View } from 'react-native';
 
 export type ComboboxOption = { value: string; label: string; disabled?: boolean; keywords?: readonly string[] };
@@ -19,8 +19,8 @@ export type ComboboxContextValue = {
   typeText: (text: string) => void;
   multiple: boolean;
   disabled?: boolean;
-  anchorRef: RefObject<View | null>;
-  inputRef: RefObject<TextInput | null>;
+  anchorRef: RefObject<ComponentRef<typeof View> | null>;
+  inputRef: RefObject<ComponentRef<typeof TextInput> | null>;
   anchorTick: number;
   setSearchInPopup: (on: boolean) => void;
   bumpAnchor: () => void;

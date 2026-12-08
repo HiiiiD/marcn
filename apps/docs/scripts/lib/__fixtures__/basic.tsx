@@ -1,4 +1,4 @@
-import { createContext } from 'react';
+import { createContext, type ComponentRef } from 'react';
 import type { Ref } from 'react';
 import type { PressableProps, View } from 'react-native';
 
@@ -9,7 +9,7 @@ export type FxProps = Omit<PressableProps, 'style'> & {
   /** @default 'md' */
   size?: 'sm' | 'md';
   render?: (props: PressableProps) => unknown;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export function Fx({ variant = 'default', size, ...props }: FxProps) {

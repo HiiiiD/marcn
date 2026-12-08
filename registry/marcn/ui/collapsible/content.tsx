@@ -1,4 +1,4 @@
-import { useEffect, useState, type Ref } from 'react';
+import { useEffect, useState, type Ref, type ComponentRef } from 'react';
 import { StyleSheet, View, type ViewProps } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
@@ -14,7 +14,7 @@ const styles = StyleSheet.create({
 export type CollapsibleContentProps = ViewProps & {
   forceMount?: boolean;
   render?: RenderProp<ViewProps, CollapsibleState>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export function CollapsibleContent({ forceMount, render, style, children, ...props }: CollapsibleContentProps) {

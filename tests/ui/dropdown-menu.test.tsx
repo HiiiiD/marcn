@@ -1,4 +1,4 @@
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { Dimensions, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { act, fireEvent, isHiddenFromAccessibility, render, screen } from '@testing-library/react-native';
 import { PortalHost } from '@/registry/marcn/ui/portal';
@@ -14,7 +14,7 @@ import { mockBackHandler } from '../back-handler';
 type Measure = (cb: (x: number, y: number, w: number, h: number) => void) => void;
 
 function setup(content: DropdownMenuContentProps = {}, children?: React.ReactNode, measure?: Measure) {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(
     <PortalHost>
       <Text>App</Text>
@@ -190,7 +190,7 @@ test('zero measurements never produce NaN', () => {
 });
 
 test('forwards ref to the surface', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   setup({ ref }, <DropdownMenuItem>Profile</DropdownMenuItem>);
   open();
   expect(ref.current).not.toBeNull();

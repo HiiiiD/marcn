@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react-native';
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { Text as RNText, View } from 'react-native';
 import { Button } from '@/registry/marcn/ui/button';
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from '@/registry/marcn/ui/button-group';
@@ -96,7 +96,7 @@ test('child style is kept and join wins on radius', () => {
 });
 
 test('group style and ref reach the view', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(<ButtonGroup ref={ref} testID="g" style={{ marginTop: 3 }} />);
   expect(screen.getByTestId('g')).toHaveStyle({ marginTop: 3 });
   expect(ref.current).not.toBeNull();

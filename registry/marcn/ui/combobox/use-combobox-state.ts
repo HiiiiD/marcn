@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { Keyboard, type TextInput, type View } from 'react-native';
 import { useControllableState } from '@/registry/marcn/lib/use-controllable-state';
 import { defaultFilter, flattenItems, isGroup, toRows } from '@/registry/marcn/ui/combobox/filter';
@@ -12,8 +12,8 @@ export function useComboboxState({
   items, multiple = false, value: valueProp, defaultValue, onValueChange, inputValue: inputProp, defaultInputValue, onInputValueChange,
   filter = defaultFilter, disabled, open: openProp, defaultOpen = false, onOpenChange,
 }: ComboboxStateOptions): ComboboxContextValue {
-  const anchorRef = useRef<View>(null);
-  const inputRef = useRef<TextInput>(null);
+  const anchorRef = useRef<ComponentRef<typeof View>>(null);
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   const options = useMemo(() => flattenItems(items), [items]);
   // Remembers options that left `items` (server-side filtering), so selected labels survive a refetch.

@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import type { ReactNode, Ref, ComponentRef } from 'react';
 import type { View, ViewProps } from 'react-native';
 import type { RenderProp } from '@/registry/marcn/lib/render';
 import type { ToggleProps, ToggleSize, ToggleVariant } from '@/registry/marcn/ui/toggle';
@@ -23,7 +23,7 @@ export type ToggleGroupProps = Omit<ViewProps, 'children'> & {
   spacing?: number;
   disabled?: boolean;
   render?: RenderProp<ViewProps>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 } & (
     | { type: 'single'; value?: string; defaultValue?: string; onValueChange?: (value: string) => void }
     | { type: 'multiple'; value?: string[]; defaultValue?: string[]; onValueChange?: (value: string[]) => void }

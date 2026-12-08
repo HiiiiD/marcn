@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useState, type RefObject, type ComponentRef } from 'react';
 import { useWindowDimensions, type LayoutChangeEvent, type StyleProp, type View, type ViewStyle } from 'react-native';
 import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -40,7 +40,7 @@ const UNPLACED = { left: 0, top: 0 };
 
 const sameRect = (a: Rect | null, b: Rect) => !!a && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
 
-export function useAnchoredPosition(open: boolean, triggerRef: RefObject<View | null>, options: PositionOptions = {}) {
+export function useAnchoredPosition(open: boolean, triggerRef: RefObject<ComponentRef<typeof View> | null>, options: PositionOptions = {}) {
   const { side = 'bottom', align = 'center', sideOffset = 4, alignOffset = 0, avoidCollisions = true, collisionPadding = 8, point, fit = false } = options;
   const progress = useProgress(open);
   const window = useWindowDimensions();

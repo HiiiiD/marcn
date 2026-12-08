@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import type { ReactNode, Ref, ComponentRef } from 'react';
 import { View, type ViewProps } from 'react-native';
 import { renderElement, type RenderProp } from '@/registry/marcn/lib/render';
 import { useStyles } from '@/registry/marcn/lib/theme';
@@ -10,7 +10,7 @@ export type CommandProps = Omit<ViewProps, 'children'> &
   CommandStateOptions & {
     children?: ReactNode;
     render?: RenderProp<ViewProps>;
-    ref?: Ref<View>;
+    ref?: Ref<ComponentRef<typeof View>>;
   };
 
 export function Command({ value, defaultValue, onValueChange, filter, shouldFilter, render, style, ...props }: CommandProps) {

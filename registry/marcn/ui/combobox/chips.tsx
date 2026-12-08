@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import type { ReactNode, Ref, ComponentRef } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type PressableProps, type StyleProp, type TextInputProps, type ViewProps, type ViewStyle } from 'react-native';
 import { X } from 'lucide-react-native';
 import { mergeRefs } from '@/registry/marcn/lib/render';
@@ -32,7 +32,7 @@ const createChipsStyles = (t: Theme) => ({
 });
 
 export type ComboboxChipsProps = Omit<PressableProps, 'style' | 'children'> &
-  Pick<ComboboxFieldProps, 'aria-invalid'> & { style?: StyleProp<ViewStyle>; children?: ReactNode; ref?: Ref<View> };
+  Pick<ComboboxFieldProps, 'aria-invalid'> & { style?: StyleProp<ViewStyle>; children?: ReactNode; ref?: Ref<ComponentRef<typeof View>> };
 
 export function ComboboxChips({ style, 'aria-invalid': invalid, children, ref, ...props }: ComboboxChipsProps) {
   const f = useStyles(createFieldStyles);
@@ -86,7 +86,7 @@ export function ComboboxChip({ value, showRemove = true, style, children, ...pro
   );
 }
 
-export type ComboboxChipsInputProps = TextInputProps & { ref?: Ref<TextInput> };
+export type ComboboxChipsInputProps = TextInputProps & { ref?: Ref<ComponentRef<typeof TextInput>> };
 
 export function ComboboxChipsInput({ style, onKeyPress, ...rest }: ComboboxChipsInputProps) {
   const s = useStyles(createChipsStyles).base;

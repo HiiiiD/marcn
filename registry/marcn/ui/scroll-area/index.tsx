@@ -1,4 +1,4 @@
-import { useState, type ReactElement, type Ref } from 'react';
+import { useState, type ReactElement, type Ref, type ComponentRef } from 'react';
 import { ScrollView, View, type ScrollViewProps } from 'react-native';
 import { useSharedValue, withDelay, withSequence, withTiming } from 'react-native-reanimated';
 import { useStyles } from '@/registry/marcn/lib/theme';
@@ -8,7 +8,7 @@ import { createStyles } from '@/registry/marcn/ui/scroll-area/styles';
 
 export { ScrollBar, type ScrollBarProps } from '@/registry/marcn/ui/scroll-area/scroll-bar';
 
-export type ScrollAreaProps = ScrollViewProps & { scrollBar?: ReactElement | null; ref?: Ref<ScrollView> };
+export type ScrollAreaProps = ScrollViewProps & { scrollBar?: ReactElement | null; ref?: Ref<ComponentRef<typeof ScrollView>> };
 
 const IDLE_MS = 800;
 

@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { Ref, ComponentRef } from 'react';
 import type { PressableProps, StyleProp, View, ViewStyle } from 'react-native';
 import type { RenderProp } from '@/registry/marcn/lib/render';
 
@@ -13,5 +13,5 @@ export type ToggleProps = Omit<PressableProps, 'style'> & {
   size?: ToggleSize;
   style?: StyleProp<ViewStyle>;
   render?: RenderProp<PressableProps, ToggleState>;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };

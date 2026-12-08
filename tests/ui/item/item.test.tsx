@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react-native';
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { Pressable, View } from 'react-native';
 import {
   Item,
@@ -128,7 +128,7 @@ test('header and footer span the full row', () => {
 });
 
 test('render element keeps styles and ref reaches host', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(<Item ref={ref} render={<Pressable testID="p" />} />);
   expect(screen.getByTestId('p')).toHaveStyle({ flexDirection: 'row', borderRadius: 8 });
   expect(ref.current).not.toBeNull();

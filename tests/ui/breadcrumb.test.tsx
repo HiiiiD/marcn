@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ChevronRight } from 'lucide-react-native';
-import { createRef } from 'react';
+import { createRef, type ComponentRef } from 'react';
 import { I18nManager, Pressable, Text as RNText, View, type PressableProps } from 'react-native';
 import {
   Breadcrumb,
@@ -78,7 +78,7 @@ test('render function receives props and pressed state', () => {
 });
 
 test('ref reaches the pressable', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   render(<BreadcrumbLink ref={ref}>Home</BreadcrumbLink>);
   expect(ref.current).not.toBeNull();
 });

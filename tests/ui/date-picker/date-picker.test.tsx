@@ -1,4 +1,4 @@
-import { createRef, useState } from 'react';
+import { createRef, useState, type ComponentRef } from 'react';
 import { Text, View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { PortalHost } from '@/registry/marcn/ui/portal';
@@ -163,7 +163,7 @@ test('forwards the disabled matcher to the calendar', () => {
 });
 
 test('ref reaches the trigger host', () => {
-  const ref = createRef<View>();
+  const ref = createRef<ComponentRef<typeof View>>();
   setup({ ref });
   expect(ref.current).toBeTruthy();
   expect(typeof ref.current?.measureInWindow).toBe('function');

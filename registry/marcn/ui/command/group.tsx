@@ -1,4 +1,4 @@
-import { useId, type ReactNode, type Ref } from 'react';
+import { useId, type ReactNode, type Ref, type ComponentRef } from 'react';
 import { View, type ViewProps } from 'react-native';
 import { useStyles } from '@/registry/marcn/lib/theme';
 import { Text } from '@/registry/marcn/ui/text';
@@ -8,7 +8,7 @@ import { createStyles } from '@/registry/marcn/ui/command/styles';
 export type CommandGroupProps = Omit<ViewProps, 'children'> & {
   heading?: ReactNode;
   children?: ReactNode;
-  ref?: Ref<View>;
+  ref?: Ref<ComponentRef<typeof View>>;
 };
 
 export function CommandGroup({ heading, children, style, ...props }: CommandGroupProps) {

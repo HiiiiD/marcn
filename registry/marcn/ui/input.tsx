@@ -1,11 +1,11 @@
-import { useState, type Ref } from 'react';
+import { useState, type Ref, type ComponentRef } from 'react';
 import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
 import { useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
 
 export type InputProps = TextInputProps & {
   disabled?: boolean;
   'aria-invalid'?: boolean;
-  ref?: Ref<TextInput>;
+  ref?: Ref<ComponentRef<typeof TextInput>>;
 };
 
 const createStyles = (t: Theme) =>

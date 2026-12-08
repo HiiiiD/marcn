@@ -1,4 +1,4 @@
-import { useMemo, useRef, type RefObject } from 'react';
+import { useMemo, useRef, type RefObject, type ComponentRef } from 'react';
 import { PanResponder, type View } from 'react-native';
 import { CELL } from '@/registry/marcn/ui/calendar/styles';
 import { isSameDay, isSameMonth } from '@/registry/marcn/ui/calendar/math';
@@ -22,7 +22,7 @@ type Options = {
   onCommit: (date: Date) => void;
 };
 
-export function useRangeDrag(bodyRef: RefObject<View | null>, options: Options) {
+export function useRangeDrag(bodyRef: RefObject<ComponentRef<typeof View> | null>, options: Options) {
   const latest = useRef(options);
   latest.current = options;
   const geo = useRef({ width: 0, pageX: 0, pageY: 0, ready: false, rows: new Map<number, RowsLayout>() }).current;
