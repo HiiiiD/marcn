@@ -68,18 +68,33 @@ export const spacing = { 0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32 } a
 export const fontSize = { xs: 12, sm: 14, base: 16, lg: 18, xl: 20, '2xl': 24, '3xl': 30, '4xl': 36 } as const;
 export const fontWeight = { normal: '400', medium: '500', semibold: '600', bold: '700', extrabold: '800' } as const;
 
+/**
+ * Heights of fixed-height controls. Button, Toggle, Input, Select, InputGroup, ButtonGroup and the
+ * Combobox field read from here, so controls placed side by side match at the same step.
+ * `chip` is the combobox chip, one pixel above `xs`.
+ */
+export const controlHeight = { xs: 24, chip: 26, sm: 32, md: 36, lg: 40, xl: 44, '2xl': 48, '3xl': 52, '4xl': 56 } as const;
+
+/**
+ * Largest `maxFontSizeMultiplier` for text inside fixed-height controls (labels, single-line inputs),
+ * so a large system text size cannot outgrow the control. Raise it, or pass `maxFontSizeMultiplier`
+ * on a single `Text`, to allow more.
+ */
+export const CONTROL_MAX_FONT_SCALE = 1.5;
+
 export type Theme = {
   colors: Colors;
   radius: typeof radius;
   spacing: typeof spacing;
   fontSize: typeof fontSize;
   fontWeight: typeof fontWeight;
+  controlHeight: typeof controlHeight;
   /** Opt-in: maps a flattened text style to one using your font files (swap `fontWeight` for the matching `fontFamily`). Set it with `setFontResolver`. */
   resolveFont?: (style: TextStyle) => TextStyle;
 };
 
-let lightTheme: Theme = { colors: lightColors, radius, spacing, fontSize, fontWeight };
-let darkTheme: Theme = { colors: darkColors, radius, spacing, fontSize, fontWeight };
+let lightTheme: Theme = { colors: lightColors, radius, spacing, fontSize, fontWeight, controlHeight };
+let darkTheme: Theme = { colors: darkColors, radius, spacing, fontSize, fontWeight, controlHeight };
 
 /** Opt-in: registers a resolver for custom fonts that ship one file per weight. Call once before the first render; pass `undefined` to remove it. */
 export function setFontResolver(resolveFont: Theme['resolveFont']) {

@@ -5,7 +5,7 @@ import { MOVE, timing } from '@/registry/marcn/lib/motion';
 import { renderElement } from '@/registry/marcn/lib/render';
 import { useStyles } from '@/registry/marcn/lib/theme';
 import { useControllableState } from '@/registry/marcn/lib/use-controllable-state';
-import { Text, TextStyleContext } from '@/registry/marcn/ui/text';
+import { ControlTextContext, Text, TextStyleContext } from '@/registry/marcn/ui/text';
 import { createStyles } from '@/registry/marcn/ui/toggle/styles';
 import type { ToggleProps } from '@/registry/marcn/ui/toggle/types';
 
@@ -69,24 +69,26 @@ export function Toggle({
   if (!render) {
     return (
       <TextStyleContext.Provider value={on ? s.text.on : s.text.off}>
-        <AnimatedPressable
-          accessibilityRole="button"
-          accessibilityState={{ selected: on, disabled: !!disabled }}
-          disabled={disabled}
-          style={[s.base.root, s.variant[variant], s.size[size], eased, disabled && s.base.disabled, style]}
-          {...props}
-          onPress={handlePress}
-          onPressIn={(e) => {
-            touchValue.value = withTiming(1, timing(MOVE));
-            onPressIn?.(e);
-          }}
-          onPressOut={(e) => {
-            touchValue.value = withTiming(0, timing(MOVE));
-            onPressOut?.(e);
-          }}
-        >
-          {content}
-        </AnimatedPressable>
+        <ControlTextContext.Provider value>
+          <AnimatedPressable
+            accessibilityRole="button"
+            accessibilityState={{ selected: on, disabled: !!disabled }}
+            disabled={disabled}
+            style={[s.base.root, s.variant[variant], s.size[size], eased, disabled && s.base.disabled, style]}
+            {...props}
+            onPress={handlePress}
+            onPressIn={(e) => {
+              touchValue.value = withTiming(1, timing(MOVE));
+              onPressIn?.(e);
+            }}
+            onPressOut={(e) => {
+              touchValue.value = withTiming(0, timing(MOVE));
+              onPressOut?.(e);
+            }}
+          >
+            {content}
+          </AnimatedPressable>
+        </ControlTextContext.Provider>
       </TextStyleContext.Provider>
     );
   }
@@ -94,29 +96,31 @@ export function Toggle({
   // A rendered element may not accept an animated style, so touch state is tracked here.
   return (
     <TextStyleContext.Provider value={on ? s.text.on : s.text.off}>
-      {renderElement(
-        Pressable,
-        render,
-        {
-          accessibilityRole: 'button',
-          accessibilityState: { selected: on, disabled: !!disabled },
-          disabled,
-          style: layers(touch),
-          ...props,
-          onPress: handlePress,
-          onPressIn: (e) => {
-            setTouch(true);
-            onPressIn?.(e);
-          },
-          onPressOut: (e) => {
-            setTouch(false);
-            onPressOut?.(e);
-          },
-          children: content,
-        } as PressableProps,
-        { on, pressed: touch, disabled: !!disabled },
-        ['onPressIn', 'onPressOut'],
-      )}
+      <ControlTextContext.Provider value>
+        {renderElement(
+          Pressable,
+          render,
+          {
+            accessibilityRole: 'button',
+            accessibilityState: { selected: on, disabled: !!disabled },
+            disabled,
+            style: layers(touch),
+            ...props,
+            onPress: handlePress,
+            onPressIn: (e) => {
+              setTouch(true);
+              onPressIn?.(e);
+            },
+            onPressOut: (e) => {
+              setTouch(false);
+              onPressOut?.(e);
+            },
+            children: content,
+          } as PressableProps,
+          { on, pressed: touch, disabled: !!disabled },
+          ['onPressIn', 'onPressOut'],
+        )}
+      </ControlTextContext.Provider>
     </TextStyleContext.Provider>
   );
 }

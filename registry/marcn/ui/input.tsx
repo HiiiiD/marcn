@@ -2,7 +2,7 @@ import { useEffect, type Ref, type ComponentRef } from 'react';
 import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { MOVE, timing } from '@/registry/marcn/lib/motion';
-import { useFontStyle, useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
+import { CONTROL_MAX_FONT_SCALE, useFontStyle, useStyles, useTheme, type Theme } from '@/registry/marcn/lib/theme';
 
 export type InputProps = TextInputProps & {
   disabled?: boolean;
@@ -15,7 +15,7 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 const createStyles = (t: Theme) =>
   StyleSheet.create({
     input: {
-      height: 36,
+      height: t.controlHeight.md,
       borderWidth: 1,
       borderRadius: t.radius.md,
       paddingHorizontal: t.spacing[3],
@@ -26,7 +26,7 @@ const createStyles = (t: Theme) =>
     disabled: { opacity: 0.5 },
   });
 
-export function Input({ style, disabled, onFocus, onBlur, editable, 'aria-invalid': ariaInvalid, ...props }: InputProps) {
+export function Input({ style, disabled, onFocus, onBlur, editable, multiline, 'aria-invalid': ariaInvalid, ...props }: InputProps) {
   const s = useStyles(createStyles);
   const { colors } = useTheme();
   const invalid = ariaInvalid === true;
@@ -46,6 +46,8 @@ export function Input({ style, disabled, onFocus, onBlur, editable, 'aria-invali
   return (
     <AnimatedTextInput
       placeholderTextColor={colors.mutedForeground}
+      multiline={multiline}
+      maxFontSizeMultiplier={multiline ? undefined : CONTROL_MAX_FONT_SCALE}
       editable={disabled ? false : editable}
       accessibilityState={{ disabled: !!disabled }}
       onFocus={(e) => {

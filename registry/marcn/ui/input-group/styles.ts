@@ -8,7 +8,7 @@ export const createStyles = (t: Theme) => ({
       flexWrap: 'wrap',
       alignItems: 'center',
       width: '100%',
-      minHeight: 36,
+      minHeight: t.controlHeight.md,
       borderWidth: 1,
       borderColor: t.colors.input,
       borderRadius: t.radius.md,
@@ -23,10 +23,10 @@ export const createStyles = (t: Theme) => ({
     'block-end': { width: '100%', justifyContent: 'flex-start', paddingHorizontal: t.spacing[3], paddingVertical: t.spacing[2] },
   }),
   button: StyleSheet.create({
-    xs: { height: 24, paddingHorizontal: t.spacing[2], borderRadius: t.radius.sm },
-    sm: { height: 32, paddingHorizontal: t.spacing[3] },
-    'icon-xs': { height: 24, width: 24, paddingHorizontal: 0, borderRadius: t.radius.sm },
-    'icon-sm': { height: 32, width: 32, paddingHorizontal: 0 },
+    xs: { height: t.controlHeight.xs, paddingHorizontal: t.spacing[2], borderRadius: t.radius.sm },
+    sm: { height: t.controlHeight.sm, paddingHorizontal: t.spacing[3] },
+    'icon-xs': { height: t.controlHeight.xs, width: t.controlHeight.xs, paddingHorizontal: 0, borderRadius: t.radius.sm },
+    'icon-sm': { height: t.controlHeight.sm, width: t.controlHeight.sm, paddingHorizontal: 0 },
   }),
   text: StyleSheet.create({
     muted: { fontSize: t.fontSize.sm, color: t.colors.mutedForeground },

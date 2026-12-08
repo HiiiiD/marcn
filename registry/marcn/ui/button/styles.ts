@@ -25,10 +25,10 @@ export const createStyles = (t: Theme) => {
       link: { opacity: 0.7 },
     }),
     size: StyleSheet.create({
-      default: { height: 36, paddingHorizontal: t.spacing[4] },
-      sm: { height: 32, paddingHorizontal: t.spacing[3] },
-      lg: { height: 40, paddingHorizontal: t.spacing[6] },
-      icon: { height: 36, width: 36 },
+      default: { height: t.controlHeight.md, paddingHorizontal: t.spacing[4] },
+      sm: { height: t.controlHeight.sm, paddingHorizontal: t.spacing[3] },
+      lg: { height: t.controlHeight.lg, paddingHorizontal: t.spacing[6] },
+      icon: { height: t.controlHeight.md, width: t.controlHeight.md },
       inline: { gap: 0, borderRadius: 0 },
     }),
     text: StyleSheet.create({
