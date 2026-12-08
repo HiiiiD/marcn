@@ -13,19 +13,21 @@ function useControl(part: string, { ref, disabled, onFocus, onBlur, 'aria-invali
     setInvalid(ariaInvalid === true);
     return () => setInvalid(false);
   }, [ariaInvalid, setInvalid]);
+  const handleFocus: NonNullable<InputProps['onFocus']> = (e) => {
+    setFocused(true);
+    onFocus?.(e);
+  };
+  const handleBlur: NonNullable<InputProps['onBlur']> = (e) => {
+    setFocused(false);
+    onBlur?.(e);
+  };
   return {
     ref: mergeRefs(group.controlRef, ref),
     disabled: disabled || group.disabled,
     // The group already dims itself; the control must not dim again on top.
     dimStyle: group.disabled ? { opacity: 1 } : undefined,
-    onFocus: (e: Parameters<NonNullable<InputProps['onFocus']>>[0]) => {
-      setFocused(true);
-      onFocus?.(e);
-    },
-    onBlur: (e: Parameters<NonNullable<InputProps['onBlur']>>[0]) => {
-      setFocused(false);
-      onBlur?.(e);
-    },
+    onFocus: handleFocus,
+    onBlur: handleBlur,
   };
 }
 
